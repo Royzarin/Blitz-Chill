@@ -38,9 +38,9 @@ a{color:inherit}a:hover{opacity:.75}
 
 <div style="max-width: 1140px; margin: 64px auto 0; display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start; justify-content: center">
 <div style="flex: 0 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
-<div role="img" aria-label="Aperçu de l'échiquier avec le plateau {{boardName}} et les pièces {{setName}}" style="display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); width: 100%; aspect-ratio: 1 / 1; border: {{frame}}">
+<div role="img" aria-label="Aperçu de l'échiquier avec le plateau {{boardName}} et les pièces {{setName}}" style="display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); grid-template-rows: repeat(8, minmax(0, 1fr)); width: 100%; aspect-ratio: 1 / 1; border: {{frame}}">
 <sc-for list="{{squares}}" as="s" hint-placeholder-count="64">
-<span style="background: {{s.bg}}; display: flex; align-items: center; justify-content: center; background-image: {{s.pattern}}">
+<span style="background: {{s.bg}}; display: flex; align-items: center; justify-content: center; background-image: {{s.pattern}}; min-width: 0; min-height: 0; overflow: hidden">
 <span style="font-family: 'Noto Sans Symbols 2', sans-serif; font-size: 40px; line-height: 1; color: {{s.fg}}; text-shadow: {{s.shadow}}">{{s.p}}</span>
 </span>
 </sc-for>

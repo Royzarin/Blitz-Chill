@@ -66,9 +66,9 @@ a{color:inherit}a:hover{opacity:.75}
 </div>
 
 <div style="flex: 0 0 auto; display: flex; flex-direction: column; gap: 14px">
-<div role="img" aria-label="{{cur.boardLabel}}" style="display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); width: 320px; height: 320px; border: 1px solid #5C5C5C">
+<div role="img" aria-label="{{cur.boardLabel}}" style="display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); grid-template-rows: repeat(8, minmax(0, 1fr)); width: 320px; height: 320px; border: 1px solid #5C5C5C">
 <sc-for list="{{squares}}" as="s" hint-placeholder-count="64">
-<div style="background: {{s.bg}}; display: flex; align-items: center; justify-content: center; position: relative">
+<div style="background: {{s.bg}}; display: flex; align-items: center; justify-content: center; position: relative; min-width: 0; min-height: 0; overflow: hidden">
 <span style="font-family: 'Noto Sans Symbols 2', sans-serif; font-size: 30px; line-height: 1; color: {{s.fg}}">{{s.p}}</span>
 <sc-if value="{{s.dot}}" hint-placeholder-val="{{false}}"><span style="position: absolute; width: 12px; height: 12px; border-radius: 50%; background: #8A8A8A; box-shadow: 0 0 0 2px #FFFFFF"></span></sc-if>
 <sc-if value="{{s.cap}}" hint-placeholder-val="{{false}}"><span style="position: absolute; inset: 3px; border: 3px solid #8A8A8A"></span></sc-if>
