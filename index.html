@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blitz&amp;Chill — Accueil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@600;700;800&amp;family=Inter:wght@400;500;600&amp;family=Noto+Sans+Symbols+2&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit}a:hover{opacity:.75}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="dc-template">
+<div style="min-height: 100vh; background: #FFFFFF; color: #111111; font-family: Inter, sans-serif; font-size: 14px; line-height: 1.6">
+
+<section style="background: #0E0E0E; color: #FFFFFF; padding: 24px 32px 0">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; padding-bottom: 20px; border-bottom: 1px solid #2E2E2E">
+<a href="index.html" style="font-family: Barlow, sans-serif; font-weight: 800; font-size: 20px; letter-spacing: 0.06em; text-decoration: none; text-transform: uppercase">Blitz&amp;Chill</a>
+<nav aria-label="Navigation principale" style="display: flex; flex-wrap: wrap; gap: 26px; font-family: Barlow, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase">
+<a href="index.html" style="text-decoration: none; color: #FFFFFF">Accueil</a>
+<a href="jouer.html" style="text-decoration: none; color: #A3A3A3">Jouer</a>
+<a href="apprendre.html" style="text-decoration: none; color: #A3A3A3">Apprendre</a>
+<a href="histoire.html" style="text-decoration: none; color: #A3A3A3">Histoire</a>
+<a href="arene.html" style="text-decoration: none; color: #A3A3A3">Arène</a>
+<a href="miroir.html" style="text-decoration: none; color: #A3A3A3">Miroir</a>
+<a href="cosmetiques.html" style="text-decoration: none; color: #A3A3A3">Cosmétiques</a>
+</nav>
+<a href="jouer.html" style="padding: 10px 20px; background: #FFFFFF; color: #0E0E0E; text-decoration: none; font-family: Barlow, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase">Jouer</a>
+</div>
+
+<div style="max-width: 1240px; margin: 0 auto; padding: 80px 0 0; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px">
+<p style="margin: 0; font-family: Barlow, sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.5em; text-transform: uppercase; color: #A3A3A3">Sans elo · sans pression</p>
+<h1 style="margin: 0; font-family: Barlow, sans-serif; font-weight: 800; font-size: 96px; line-height: 0.95; text-transform: uppercase">Joue.<br>Comprends-toi.</h1>
+<p style="margin: 12px 0 0; max-width: 560px; color: #C7C7C7; font-size: 16px">Chaque coup raconte quelque chose de toi. Blitz&amp;Chill analyse tes réflexes pour t'aider à choisir le joueur que tu veux devenir.</p>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 24px">
+<a href="jouer.html" style="padding: 15px 30px; background: #FFFFFF; color: #0E0E0E; text-decoration: none; font-family: Barlow, sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase">Jouer une partie</a>
+<a href="tuto.html" style="padding: 14px 29px; border: 1px solid #5C5C5C; text-decoration: none; font-family: Barlow, sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase">Faire le tuto</a>
+<a href="miroir.html" style="padding: 14px 29px; border: 1px solid #5C5C5C; text-decoration: none; font-family: Barlow, sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase">Découvrir mon style</a>
+</div>
+</div>
+
+<div aria-hidden="true" style="max-width: 1240px; margin: 64px auto 0; display: flex; justify-content: center; align-items: flex-end; gap: 30px; padding-bottom: 0; border-bottom: 1px solid #2E2E2E; font-family: 'Noto Sans Symbols 2', sans-serif; color: #F2F2F2; line-height: 0.85">
+<span style="font-size: 120px">♟&#xFE0E;</span>
+<span style="font-size: 150px">♜</span>
+<span style="font-size: 160px">♞</span>
+<span style="font-size: 172px">♝</span>
+<span style="font-size: 196px">♛</span>
+<span style="font-size: 210px">♚</span>
+</div>
+</section>
+
+<section style="padding: 96px 32px; background: #FFFFFF">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 48px">
+<div style="display: flex; align-items: center; gap: 28px; width: 100%; max-width: 680px">
+<span style="flex: 1 1 0; height: 1px; background: #CFCFCF"></span>
+<div style="display: flex; flex-direction: column; align-items: center; text-align: center">
+<span style="font-family: Barlow, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase; color: #555555">Ton style</span>
+<h2 style="margin: 0; font-family: Barlow, sans-serif; font-weight: 800; font-size: 52px; line-height: 1; text-transform: uppercase">Du moment</h2>
+</div>
+<span style="flex: 1 1 0; height: 1px; background: #CFCFCF"></span>
+</div>
+<div style="width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); border-top: 1px solid #111111">
+<sc-for list="{{styles}}" as="s" hint-placeholder-count="3">
+<div style="padding: 32px 28px 8px; display: flex; flex-direction: column; gap: 10px; border-right: 1px solid #E3E3E3">
+<span style="font-family: Barlow, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; color: #555555">{{s.rank}}</span>
+<span style="font-family: Barlow, sans-serif; font-weight: 800; font-size: 34px; line-height: 1; text-transform: uppercase">{{s.name}}</span>
+<span style="font-family: Barlow, sans-serif; font-weight: 800; font-size: 64px; line-height: 1">{{s.v}}<span style="font-size: 28px"> %</span></span>
+<div style="height: 3px; background: #E3E3E3"><div style="height: 3px; background: #111111; width: {{s.w}}"></div></div>
+</div>
+</sc-for>
+</div>
+<p style="margin: 0; color: #4A4A4A; text-align: center">{{styleNote}}</p>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px">
+<a href="classement.html" style="padding: 15px 30px; background: #111111; color: #FFFFFF; text-decoration: none; font-family: Barlow, sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase">Partie de classement</a>
+<a href="miroir.html" style="padding: 14px 29px; border: 1px solid #111111; text-decoration: none; font-family: Barlow, sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase">Voir mon miroir complet</a>
+</div>
+</div>
+</section>
+
+<section style="background: #0E0E0E; color: #FFFFFF">
+<div style="max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); border-left: 1px solid #2E2E2E">
+<sc-for list="{{modes}}" as="m" hint-placeholder-count="3">
+<a href="{{m.href}}" style="text-decoration: none; padding: 56px 36px; border-right: 1px solid #2E2E2E; display: flex; flex-direction: column; gap: 14px">
+<span aria-hidden="true" style="font-family: 'Noto Sans Symbols 2', sans-serif; font-size: 110px; line-height: 0.9; color: #F2F2F2">{{m.p}}</span>
+<span style="display: flex; flex-direction: column; margin-top: 10px">
+<span style="font-family: Barlow, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; color: #A3A3A3">Mode</span>
+<span style="font-family: Barlow, sans-serif; font-weight: 800; font-size: 40px; line-height: 1; text-transform: uppercase">{{m.name}}</span>
+</span>
+<span style="color: #BDBDBD">{{m.text}}</span>
+<span style="margin-top: 8px; font-family: Barlow, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; border-bottom: 1px solid #FFFFFF; align-self: flex-start; padding-bottom: 4px">{{m.cta}}</span>
+</a>
+</sc-for>
+</div>
+</section>
+
+<section style="padding: 96px 32px; background: #F2F2F2">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 48px">
+<div style="display: flex; align-items: center; gap: 28px; width: 100%; max-width: 680px">
+<span style="flex: 1 1 0; height: 1px; background: #CFCFCF"></span>
+<div style="display: flex; flex-direction: column; align-items: center; text-align: center">
+<span style="font-family: Barlow, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase; color: #555555">Tes mini-choix</span>
+<h2 style="margin: 0; font-family: Barlow, sans-serif; font-weight: 800; font-size: 52px; line-height: 1; text-transform: uppercase">Choix ou réflexe ?</h2>
+</div>
+<span style="flex: 1 1 0; height: 1px; background: #CFCFCF"></span>
+</div>
+<div style="width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1px; background: #CFCFCF; border: 1px solid #CFCFCF">
+<sc-for list="{{signals}}" as="s" hint-placeholder-count="4">
+<div style="background: #FFFFFF; padding: 30px 26px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: Barlow, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; color: #555555">{{s.label}}</span>
+<span style="font-family: Barlow, sans-serif; font-weight: 800; font-size: 44px; line-height: 1">{{s.stat}}</span>
+<span style="color: #4A4A4A">{{s.text}}</span>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section style="background: #0E0E0E; color: #FFFFFF; padding: 96px 32px 40px">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px">
+<span style="font-family: Barlow, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase; color: #A3A3A3">Communauté</span>
+<h2 style="margin: 0; font-family: Barlow, sans-serif; font-weight: 800; font-size: 56px; line-height: 1; text-transform: uppercase">L'entraide avant le classement</h2>
+<p style="margin: 0; max-width: 560px; color: #C7C7C7">Soirées de relecture de parties sur Discord, défis de style chaque semaine, et un classement qui récompense ceux qui explorent.</p>
+<a href="#" style="margin-top: 16px; padding: 15px 30px; background: #FFFFFF; color: #0E0E0E; text-decoration: none; font-family: Barlow, sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase">Rejoindre le Discord</a>
+<div style="width: 100%; margin-top: 72px; padding-top: 24px; border-top: 1px solid #2E2E2E; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 12px; color: #8C8C8C">
+<span>© Blitz&amp;Chill · code et données open source</span>
+<span>Instagram · TikTok · Discord</span>
+</div>
+</div>
+</section>
+</div>
+</template>
+<script type="text/x-dc">
+class Component extends DCLogic {
+  loadProfile() { try { const p = JSON.parse(localStorage.getItem('bc_profile') || 'null'); if (p && p.games && p.games.length) return p; } catch (e) {} return null; }
+  avgScores(p) { const n = p.games.length; return [0,1,2,3,4,5,6,7,8].map((i) => Math.round(p.games.reduce((s, g) => s + g.scores[i], 0) / n)); }
+  renderVals() {
+    const prof = this.loadProfile();
+    const N = ['Le Fantôme', 'Le Barbare', 'Le Sniper', "L'Anarchiste", 'Le Philosophe', "L'Intuitif", 'Le Théoricien', 'Le Combattant', 'Le Chirurgien'];
+    let real = null;
+    if (prof) { const a = this.avgScores(prof); real = a.map((v, i) => ({ v, i })).sort((x, y) => y.v - x.v).slice(0, 3).map((o, k) => ({ rank: ['Style principal', 'Deuxième', 'Troisième'][k], name: N[o.i], v: o.v, w: o.v + '%' })); }
+    return {
+      styleNote: prof ? 'Calculé sur tes ' + prof.games.length + ' partie' + (prof.games.length > 1 ? 's' : '') + ' de classement.' : 'Exemple : fais ta partie de classement pour découvrir ton vrai style.',
+      styles: real || [
+        { rank: 'Style principal', name: 'Le Philosophe', v: 82, w: '82%' },
+        { rank: 'Deuxième', name: "L'Intuitif", v: 66, w: '66%' },
+        { rank: 'Troisième', name: 'Le Théoricien', v: 58, w: '58%' }
+      ],
+      modes: [
+        { p: '♟︎', name: 'Histoire', text: 'Pars de zéro avec un apprenti qui forge son style au fil de tes choix, dans et hors partie.', cta: 'Commencer', href: 'histoire.html' },
+        { p: '♜', name: 'Arène', text: '9 styles, 9 arènes, 9 grades. Ton arène suit ton style-miroir : change de style, change d’arène.', cta: 'Entrer', href: 'arene.html' },
+        { p: '♞', name: 'Apprendre', text: 'Les déplacements de chaque pièce, expliqués simplement et vus sous tous les angles.', cta: 'Découvrir', href: 'apprendre.html' }
+      ],
+      signals: [
+        { label: 'Échanges', stat: '3 / 10', text: 'échanges acceptés avant le milieu de partie.' },
+        { label: 'Pion', stat: '71 %', text: 'de premiers coups de pion à deux cases.' },
+        { label: 'Fous', stat: '7 / 10', text: 'parties où tu gardes ta paire de fous.' },
+        { label: 'Roque', stat: 'Coup 13', text: 'en moyenne : tu roques tard.' }
+      ]
+    };
+  }
+}
+</script>
+<script src="dc-lite.js"></script>
+</body>
+</html>

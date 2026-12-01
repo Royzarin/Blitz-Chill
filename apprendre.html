@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blitz&amp;Chill — Apprendre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@600;700;800&amp;family=Inter:wght@400;500;600&amp;family=Noto+Sans+Symbols+2&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit}a:hover{opacity:.75}
+@keyframes bcSpin{0%{transform:rotateX(-10deg) rotateY(-40deg)}100%{transform:rotateX(-10deg) rotateY(40deg)}}
+@media (prefers-reduced-motion: reduce){.bc-spin{animation:none !important;transform:rotateX(-10deg) rotateY(-25deg)}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="dc-template">
+<div style="min-height: 100vh; background: #FFFFFF; color: #111111; font-family: Inter, sans-serif; font-size: 14px; line-height: 1.6">
+
+<section style="background: #0E0E0E; color: #FFFFFF; padding: 24px 32px 96px">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; padding-bottom: 20px; border-bottom: 1px solid #2E2E2E">
+<a href="index.html" style="font-family: Barlow, sans-serif; font-weight: 800; font-size: 20px; letter-spacing: 0.06em; text-decoration: none; text-transform: uppercase">Blitz&amp;Chill</a>
+<nav aria-label="Navigation principale" style="display: flex; flex-wrap: wrap; gap: 26px; font-family: Barlow, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase">
+<a href="index.html" style="text-decoration: none; color: #A3A3A3">Accueil</a>
+<a href="jouer.html" style="text-decoration: none; color: #A3A3A3">Jouer</a>
+<a href="apprendre.html" style="text-decoration: none; color: #FFFFFF">Apprendre</a>
+<a href="histoire.html" style="text-decoration: none; color: #A3A3A3">Histoire</a>
+<a href="arene.html" style="text-decoration: none; color: #A3A3A3">Arène</a>
+<a href="miroir.html" style="text-decoration: none; color: #A3A3A3">Miroir</a>
+<a href="cosmetiques.html" style="text-decoration: none; color: #A3A3A3">Cosmétiques</a>
+</nav>
+<a href="jouer.html" style="padding: 10px 20px; background: #FFFFFF; color: #0E0E0E; text-decoration: none; font-family: Barlow, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase">Jouer</a>
+</div>
+
+<div style="max-width: 1240px; margin: 0 auto; padding-top: 80px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px">
+<p style="margin: 0; font-family: Barlow, sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.5em; text-transform: uppercase; color: #A3A3A3">Comment elles se déplacent</p>
+<h1 style="margin: 0; font-family: Barlow, sans-serif; font-weight: 800; font-size: 96px; line-height: 0.95; text-transform: uppercase">Les pièces</h1>
+<a href="tuto.html" style="margin-top: 22px; padding: 15px 30px; background: #FFFFFF; color: #0E0E0E; text-decoration: none; font-family: Barlow, sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase">Lancer le tuto interactif</a>
+</div>
+
+<div style="max-width: 1240px; margin: 64px auto 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 56px">
+<div style="flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 14px">
+<div style="width: 280px; height: 320px; perspective: 900px; display: flex; align-items: flex-end; justify-content: center">
+<div class="bc-spin" style="position: relative; width: 260px; height: 300px; transform-style: preserve-3d; animation: bcSpin 4.5s ease-in-out infinite alternate; animation-play-state: {{play}}">
+<sc-for list="{{bigLayers}}" as="l" hint-placeholder-count="16">
+<span aria-hidden="true" style="position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: center; font-family: 'Noto Sans Symbols 2', sans-serif; font-size: 250px; line-height: 0.9; color: {{l.c}}; transform: translateZ({{l.z}})">{{l.p}}</span>
+</sc-for>
+</div>
+</div>
+<span aria-hidden="true" style="width: 220px; height: 1px; background: #3A3A3A"></span>
+<button type="button" onClick="{{toggle}}" style="padding: 9px 18px; border: 1px solid #5C5C5C; background: transparent; color: #FFFFFF; font-family: Barlow, sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; cursor: pointer">{{toggleLabel}}</button>
+</div>
+
+<div style="flex: 1 1 300px; min-width: 0; max-width: 360px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: Barlow, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; color: #A3A3A3">Valeur · {{cur.value}}</span>
+<div style="display: flex; flex-direction: column">
+<span style="font-family: Barlow, sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.24em; color: #A3A3A3">{{cur.art}}</span>
+<h2 style="margin: 0; font-family: Barlow, sans-serif; font-weight: 800; font-size: 60px; line-height: 0.95; text-transform: uppercase">{{cur.title}}</h2>
+</div>
+<p style="margin: 0; color: #E0E0E0; font-size: 15px">{{cur.move}}</p>
+<span style="margin-top: 10px; font-family: Barlow, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase">À retenir</span>
+<p style="margin: 0; color: #BDBDBD">{{cur.tip}}</p>
+<span style="margin-top: 10px; font-family: Barlow, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase">Côté miroir</span>
+<p style="margin: 0; color: #BDBDBD">{{cur.mirror}}</p>
+</div>
+
+<div style="flex: 0 0 auto; display: flex; flex-direction: column; gap: 14px">
+<div role="img" aria-label="{{cur.boardLabel}}" style="display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); width: 320px; height: 320px; border: 1px solid #5C5C5C">
+<sc-for list="{{squares}}" as="s" hint-placeholder-count="64">
+<div style="background: {{s.bg}}; display: flex; align-items: center; justify-content: center; position: relative">
+<span style="font-family: 'Noto Sans Symbols 2', sans-serif; font-size: 30px; line-height: 1; color: {{s.fg}}">{{s.p}}</span>
+<sc-if value="{{s.dot}}" hint-placeholder-val="{{false}}"><span style="position: absolute; width: 12px; height: 12px; border-radius: 50%; background: #8A8A8A; box-shadow: 0 0 0 2px #FFFFFF"></span></sc-if>
+<sc-if value="{{s.cap}}" hint-placeholder-val="{{false}}"><span style="position: absolute; inset: 3px; border: 3px solid #8A8A8A"></span></sc-if>
+</div>
+</sc-for>
+</div>
+<div style="display: flex; gap: 20px; font-family: Barlow, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #BDBDBD">
+<span style="display: flex; align-items: center; gap: 8px"><span style="width: 10px; height: 10px; border-radius: 50%; background: #8A8A8A; box-shadow: 0 0 0 2px #FFFFFF"></span>Déplacement</span>
+<span style="display: flex; align-items: center; gap: 8px"><span style="width: 12px; height: 12px; border: 2px solid #8A8A8A; box-sizing: border-box"></span>Prise</span>
+</div>
+</div>
+</div>
+</section>
+
+<section style="padding: 96px 32px; background: #FFFFFF">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 24px">
+<div style="display: flex; align-items: center; gap: 28px; width: 100%; max-width: 680px">
+<span style="flex: 1 1 0; height: 1px; background: #CFCFCF"></span>
+<div style="display: flex; flex-direction: column; align-items: center; text-align: center">
+<span style="font-family: Barlow, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase; color: #555555">Choisis une</span>
+<h2 style="margin: 0; font-family: Barlow, sans-serif; font-weight: 800; font-size: 52px; line-height: 1; text-transform: uppercase">Pièce</h2>
+</div>
+<span style="flex: 1 1 0; height: 1px; background: #CFCFCF"></span>
+</div>
+<p style="margin: 0; text-align: center; color: #4A4A4A">Clique sur une pièce : elle passe en grand en haut, avec son déplacement sur l'échiquier.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; background: #CFCFCF; border: 1px solid #CFCFCF; width: 100%; margin-top: 16px">
+<sc-for list="{{pieces}}" as="k" hint-placeholder-count="6">
+<button type="button" onClick="{{k.pick}}" aria-pressed="{{k.on}}" style="padding: 28px 10px 22px; background: {{k.bg}}; color: {{k.fg}}; border: none; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 14px; font: inherit; min-height: 230px">
+<span aria-hidden="true" style="font-family: 'Noto Sans Symbols 2', sans-serif; font-size: {{k.size}}; line-height: 0.9">{{k.p}}</span>
+<span style="font-family: Barlow, sans-serif; font-weight: 800; font-size: 18px; letter-spacing: 0.08em; text-transform: uppercase">{{k.title}}</span>
+<span style="font-family: Barlow, sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: {{k.muted}}">{{k.value}}</span>
+</button>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section style="background: #0E0E0E; color: #FFFFFF; padding-top: 80px">
+<div style="max-width: 1240px; margin: 0 auto 48px; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 32px">
+<span style="font-family: Barlow, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase; color: #A3A3A3">Les règles</span>
+<h2 style="margin: 0; font-family: Barlow, sans-serif; font-weight: 800; font-size: 52px; line-height: 1; text-transform: uppercase">Coups spéciaux</h2>
+</div>
+<div style="max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); border-top: 1px solid #2E2E2E; border-left: 1px solid #2E2E2E">
+<sc-for list="{{specials}}" as="c" hint-placeholder-count="3">
+<article style="display: flex; gap: 22px; padding: 40px 30px; border-right: 1px solid #2E2E2E; border-bottom: 1px solid #2E2E2E">
+<span aria-hidden="true" style="flex: 0 0 80px; font-family: 'Noto Sans Symbols 2', sans-serif; font-size: 88px; line-height: 0.9; color: #F2F2F2; text-align: center">{{c.p}}</span>
+<div style="display: flex; flex-direction: column; gap: 8px; min-width: 0">
+<div style="display: flex; flex-direction: column">
+<span style="font-family: Barlow, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.24em; color: #A3A3A3">{{c.art}}</span>
+<h3 style="margin: 0; font-family: Barlow, sans-serif; font-weight: 800; font-size: 30px; line-height: 1; text-transform: uppercase">{{c.title}}</h3>
+</div>
+<p style="margin: 0; color: #BDBDBD; font-size: 13px">{{c.text}}</p>
+<span style="margin-top: 6px; font-family: Barlow, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase">Condition</span>
+<span style="color: #E0E0E0; font-size: 13px">{{c.cond}}</span>
+</div>
+</article>
+</sc-for>
+</div>
+<footer style="max-width: 1240px; margin: 0 auto; padding: 28px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 12px; color: #8C8C8C">
+<span>© Blitz&amp;Chill · code et données open source</span>
+<span>Instagram · TikTok · Discord</span>
+</footer>
+</section>
+</div>
+</template>
+<script type="text/x-dc">
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { sel: 4, play: true }; }
+  layers(p, n) {
+    return Array.from({ length: n }, (_, i) => ({ p, z: ((i - (n - 1) / 2) * 1.3).toFixed(1) + 'px', c: (i === 0 || i === n - 1) ? '#F2F2F2' : '#8A8A8A' }));
+  }
+  moves(id) {
+    const inB = (r, c) => r >= 0 && r < 8 && c >= 0 && c < 8;
+    const out = { dots: [], caps: [], extra: {} };
+    const slide = (r0, c0, dirs) => dirs.forEach(([dr, dc]) => { let r = r0 + dr, c = c0 + dc; while (inB(r, c)) { out.dots.push(r * 8 + c); r += dr; c += dc; } });
+    const S = [[1,0],[-1,0],[0,1],[0,-1]], D = [[1,1],[1,-1],[-1,1],[-1,-1]];
+    if (id === 'pawn') { out.dots = [44, 36]; out.caps = [43, 45]; out.extra = { 43: '♟︎', 45: '♟︎' }; return { o: [6, 4], ...out }; }
+    const o = [4, 3];
+    if (id === 'king') [...S, ...D].forEach(([dr, dc]) => out.dots.push((o[0] + dr) * 8 + o[1] + dc));
+    if (id === 'rook') slide(o[0], o[1], S);
+    if (id === 'bishop') slide(o[0], o[1], D);
+    if (id === 'queen') slide(o[0], o[1], [...S, ...D]);
+    if (id === 'knight') [[2,1],[2,-1],[-2,1],[-2,-1],[1,2],[1,-2],[-1,2],[-1,-2]].forEach(([dr, dc]) => { if (inB(o[0] + dr, o[1] + dc)) out.dots.push((o[0] + dr) * 8 + o[1] + dc); });
+    return { o, ...out };
+  }
+  renderVals() {
+    const list = [
+      { id: 'pawn', art: 'LE', title: 'Pion', p: '♟︎', board: '♙', value: '1 point', size: '80px',
+        move: 'Il avance tout droit d’une case, ou de deux cases à son premier coup. Il ne recule jamais et prend en diagonale, une case devant lui.',
+        tip: 'Arrivé sur la dernière rangée, il se transforme en dame, tour, fou ou cavalier.',
+        mirror: 'Une ou deux cases au premier coup ? Ce petit choix montre ton envie d’occuper le centre vite.' },
+      { id: 'rook', art: 'LA', title: 'Tour', p: '♜', board: '♖', value: '5 points', size: '96px',
+        move: 'Elle se déplace en ligne droite, à l’horizontale ou à la verticale, d’autant de cases qu’elle veut, sans sauter par-dessus les pièces.',
+        tip: 'Elle est très forte sur les colonnes ouvertes et participe au roque avec le roi.',
+        mirror: 'Sortir tes tours tôt ou les garder au fond ? Ton miroir regarde quand tu les actives.' },
+      { id: 'knight', art: 'LE', title: 'Cavalier', p: '♞', board: '♘', value: '3 points', size: '104px',
+        move: 'Il se déplace en « L » : deux cases dans une direction, puis une sur le côté. C’est la seule pièce qui peut sauter par-dessus les autres.',
+        tip: 'À chaque saut, il change de couleur de case. Il est plus fort au centre que sur les bords.',
+        mirror: 'Fous ou poneys ? Celle que tu échanges en premier dit ce que tu valorises.' },
+      { id: 'bishop', art: 'LE', title: 'Fou', p: '♝', board: '♗', value: '3 points', size: '112px',
+        move: 'Il se déplace en diagonale, d’autant de cases qu’il veut, sans sauter par-dessus les pièces.',
+        tip: 'Il reste toute la partie sur la même couleur de case. Garder ses deux fous est souvent un avantage.',
+        mirror: 'Tu gardes souvent ta paire de fous ? C’est un signal fort de patience.' },
+      { id: 'queen', art: 'LA', title: 'Dame', p: '♛', board: '♕', value: '9 points', size: '124px',
+        move: 'Elle combine la tour et le fou : en ligne droite ou en diagonale, d’autant de cases qu’elle veut.',
+        tip: 'C’est la pièce la plus puissante. La sortir trop tôt l’expose aux attaques.',
+        mirror: 'Ta dame sort avant le coup 5 ? Ton miroir y voit plutôt un réflexe de Barbare.' },
+      { id: 'king', art: 'LE', title: 'Roi', p: '♚', board: '♔', value: 'Inestimable', size: '132px',
+        move: 'Il se déplace d’une seule case, dans toutes les directions, et ne peut jamais aller sur une case attaquée.',
+        tip: 'S’il est attaqué sans échappatoire, c’est échec et mat : la partie est finie.',
+        mirror: 'Roquer tôt ou tard ? Ton rapport à la sécurité se lit dans ton roi.' }
+    ];
+    const c = list[this.state.sel];
+    const mv = this.moves(c.id);
+    const squares = Array.from({ length: 64 }, (_, i) => {
+      const r = Math.floor(i / 8), f = i % 8, light = (r + f) % 2 === 0;
+      const isO = r === mv.o[0] && f === mv.o[1];
+      return { bg: light ? '#EDEDED' : '#2C2C2C', p: isO ? c.board : (mv.extra[i] || ''), fg: isO ? (light ? '#111111' : '#FFFFFF') : (light ? '#111111' : '#FFFFFF'),
+        dot: mv.dots.includes(i), cap: mv.caps.includes(i) };
+    });
+    return {
+      play: this.state.play ? 'running' : 'paused',
+      toggle: () => this.setState({ play: !this.state.play }), toggleLabel: this.state.play ? 'Pause' : 'Faire tourner',
+      bigLayers: this.layers(c.p, 16),
+      cur: { ...c, boardLabel: 'Déplacements possibles : ' + c.title },
+      squares,
+      pieces: list.map((k, i) => { const on = this.state.sel === i;
+        return { title: k.title, p: k.p, size: k.size, value: k.value, on: on ? 'true' : 'false',
+          bg: on ? '#111111' : '#FFFFFF', fg: on ? '#FFFFFF' : '#111111', muted: on ? '#BDBDBD' : '#555555',
+          pick: () => this.setState({ sel: i }) }; }),
+      specials: [
+        { p: '♚', art: 'LE', title: 'Roque', text: 'Le roi se déplace de deux cases vers une tour, et la tour passe juste de l’autre côté du roi. Deux pièces bougent en un seul coup.', cond: 'Ni le roi ni la tour n’ont bougé, aucune pièce entre eux, le roi n’est pas en échec et ne traverse aucune case attaquée.' },
+        { p: '♟︎', art: 'LA', title: 'Prise en passant', text: 'Si un pion adverse avance de deux cases et arrive juste à côté du tien, tu peux le prendre comme s’il n’avait avancé que d’une case.', cond: 'Uniquement au coup qui suit immédiatement cette avance de deux cases.' },
+        { p: '♛', art: 'LA', title: 'Promotion', text: 'Un pion qui atteint la dernière rangée se transforme aussitôt en dame, tour, fou ou cavalier, au choix.', cond: 'Le pion doit atteindre la dernière rangée. On choisit presque toujours la dame.' }
+      ]
+    };
+  }
+}
+</script>
+<script src="dc-lite.js"></script>
+</body>
+</html>

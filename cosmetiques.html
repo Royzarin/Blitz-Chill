@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blitz&amp;Chill — Cosmétiques</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@600;700;800&amp;family=Inter:wght@400;500;600&amp;family=Noto+Sans+Symbols+2&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit}a:hover{opacity:.75}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="dc-template">
+<div style="min-height: 100vh; background: #FFFFFF; color: #111111; font-family: Inter, sans-serif; font-size: 14px; line-height: 1.6">
+
+<section style="background: #0E0E0E; color: #FFFFFF; padding: 24px 32px 96px">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; padding-bottom: 20px; border-bottom: 1px solid #2E2E2E">
+<a href="index.html" style="font-family: Barlow, sans-serif; font-weight: 800; font-size: 20px; letter-spacing: 0.06em; text-decoration: none; text-transform: uppercase">Blitz&amp;Chill</a>
+<nav aria-label="Navigation principale" style="display: flex; flex-wrap: wrap; gap: 26px; font-family: Barlow, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase">
+<a href="index.html" style="text-decoration: none; color: #A3A3A3">Accueil</a>
+<a href="jouer.html" style="text-decoration: none; color: #A3A3A3">Jouer</a>
+<a href="apprendre.html" style="text-decoration: none; color: #A3A3A3">Apprendre</a>
+<a href="histoire.html" style="text-decoration: none; color: #A3A3A3">Histoire</a>
+<a href="arene.html" style="text-decoration: none; color: #A3A3A3">Arène</a>
+<a href="miroir.html" style="text-decoration: none; color: #A3A3A3">Miroir</a>
+<a href="cosmetiques.html" style="text-decoration: none; color: #FFFFFF">Cosmétiques</a>
+</nav>
+<a href="jouer.html" style="padding: 10px 20px; background: #FFFFFF; color: #0E0E0E; text-decoration: none; font-family: Barlow, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase">Jouer</a>
+</div>
+
+<div style="max-width: 1240px; margin: 0 auto; padding-top: 80px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px">
+<p style="margin: 0; font-family: Barlow, sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.5em; text-transform: uppercase; color: #A3A3A3">Ton échiquier, à ton image</p>
+<h1 style="margin: 0; font-family: Barlow, sans-serif; font-weight: 800; font-size: 96px; line-height: 0.95; text-transform: uppercase">Cosmétiques</h1>
+</div>
+
+<div style="max-width: 1140px; margin: 64px auto 0; display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start; justify-content: center">
+<div style="flex: 0 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<div role="img" aria-label="Aperçu de l'échiquier avec le plateau {{boardName}} et les pièces {{setName}}" style="display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); width: 100%; aspect-ratio: 1 / 1; border: {{frame}}">
+<sc-for list="{{squares}}" as="s" hint-placeholder-count="64">
+<span style="background: {{s.bg}}; display: flex; align-items: center; justify-content: center; background-image: {{s.pattern}}">
+<span style="font-family: 'Noto Sans Symbols 2', sans-serif; font-size: 40px; line-height: 1; color: {{s.fg}}; text-shadow: {{s.shadow}}">{{s.p}}</span>
+</span>
+</sc-for>
+</div>
+<div style="display: flex; justify-content: space-between; font-family: Barlow, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #A3A3A3">
+<span>Plateau · {{boardName}}</span><span>Pièces · {{setName}}</span>
+</div>
+</div>
+
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: Barlow, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase">Plateaux</span>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: #2E2E2E; border: 1px solid #2E2E2E">
+<sc-for list="{{boards}}" as="b" hint-placeholder-count="6">
+<button type="button" onClick="{{b.pick}}" aria-pressed="{{b.on}}" style="border: none; padding: 14px 10px; background: {{b.bg}}; color: {{b.fg}}; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 8px; font: inherit">
+<span aria-hidden="true" style="display: grid; grid-template-columns: repeat(2, 22px); border: 1px solid #5C5C5C"><span style="height: 22px; background: {{b.l}}"></span><span style="height: 22px; background: {{b.d}}"></span><span style="height: 22px; background: {{b.d}}"></span><span style="height: 22px; background: {{b.l}}"></span></span>
+<span style="font-family: Barlow, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase">{{b.name}}</span>
+<span style="font-size: 11px; color: {{b.muted}}">{{b.lock}}</span>
+</button>
+</sc-for>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: Barlow, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase">Jeux de pièces</span>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: #2E2E2E; border: 1px solid #2E2E2E">
+<sc-for list="{{sets}}" as="s" hint-placeholder-count="3">
+<button type="button" onClick="{{s.pick}}" aria-pressed="{{s.on}}" style="border: none; padding: 14px 10px; background: {{s.bg}}; color: {{s.fg}}; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px; font: inherit">
+<span aria-hidden="true" style="font-family: 'Noto Sans Symbols 2', sans-serif; font-size: 34px; line-height: 1">{{s.sample}}</span>
+<span style="font-family: Barlow, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase">{{s.name}}</span>
+</button>
+</sc-for>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: Barlow, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase">Cadre</span>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: #2E2E2E; border: 1px solid #2E2E2E">
+<sc-for list="{{frames}}" as="f" hint-placeholder-count="3">
+<button type="button" onClick="{{f.pick}}" aria-pressed="{{f.on}}" style="border: none; padding: 14px 10px; background: {{f.bg}}; color: {{f.fg}}; cursor: pointer; font-family: Barlow, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase">{{f.name}}</button>
+</sc-for>
+</div>
+</div>
+
+<button type="button" onClick="{{equip}}" style="padding: 17px; border: none; background: #FFFFFF; color: #0E0E0E; cursor: pointer; font-family: Barlow, sans-serif; font-weight: 800; font-size: 14px; letter-spacing: 0.2em; text-transform: uppercase">{{equipLabel}}</button>
+</div>
+</div>
+</section>
+
+<section style="padding: 96px 32px; background: #FFFFFF">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 40px">
+<div style="display: flex; align-items: center; gap: 28px; width: 100%; max-width: 680px">
+<span style="flex: 1 1 0; height: 1px; background: #CFCFCF"></span>
+<div style="display: flex; flex-direction: column; align-items: center; text-align: center">
+<span style="font-family: Barlow, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase; color: #555555">À débloquer</span>
+<h2 style="margin: 0; font-family: Barlow, sans-serif; font-weight: 800; font-size: 52px; line-height: 1; text-transform: uppercase">En jouant</h2>
+</div>
+<span style="flex: 1 1 0; height: 1px; background: #CFCFCF"></span>
+</div>
+<p style="margin: 0; max-width: 600px; text-align: center; color: #4A4A4A">Ici, on ne débloque pas en gagnant, mais en explorant : chaque nouveau style essayé ouvre de nouveaux objets.</p>
+<div style="width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1px; background: #CFCFCF; border: 1px solid #CFCFCF">
+<sc-for list="{{unlocks}}" as="u" hint-placeholder-count="4">
+<div style="background: #FFFFFF; padding: 26px; display: flex; flex-direction: column; gap: 8px">
+<span aria-hidden="true" style="font-family: 'Noto Sans Symbols 2', sans-serif; font-size: 56px; line-height: 1">{{u.p}}</span>
+<span style="font-family: Barlow, sans-serif; font-weight: 800; font-size: 20px; letter-spacing: 0.04em; text-transform: uppercase">{{u.name}}</span>
+<span style="color: #4A4A4A; font-size: 13px">{{u.how}}</span>
+<div style="height: 3px; background: #E3E3E3; margin-top: 6px"><div style="height: 3px; background: #111111; width: {{u.w}}"></div></div>
+<span style="font-family: Barlow, sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #555555">{{u.prog}}</span>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<footer style="background: #0E0E0E; color: #8C8C8C; padding: 28px 32px">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 12px">
+<span>© Blitz&amp;Chill · code et données open source</span>
+<span>Instagram · TikTok · Discord</span>
+</div>
+</footer>
+</div>
+</template>
+<script type="text/x-dc">
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { board: 0, set: 0, frame: 0, equipped: '0-0-0' }; }
+  renderVals() {
+    const st = this.state;
+    const boards = [
+      { name: 'Classique', l: '#E8E8E8', d: '#8A8A8A', lock: 'Équipé de base' },
+      { name: 'Ardoise', l: '#BDBDBD', d: '#4A4A4A', lock: 'Débloqué' },
+      { name: 'Papier', l: '#FFFFFF', d: '#D6D6D6', lock: 'Débloqué' },
+      { name: 'Contraste', l: '#FFFFFF', d: '#111111', lock: 'Débloqué' },
+      { name: 'Hachures', l: '#F2F2F2', d: '#9E9E9E', lock: 'Débloqué', pattern: 'repeating-linear-gradient(45deg, rgba(0,0,0,0.18) 0 2px, transparent 2px 7px)' },
+      { name: 'Nuit', l: '#5C5C5C', d: '#2E2E2E', lock: 'Débloqué' }
+    ];
+    const sets = [
+      { name: 'Pleines', sample: '♞', w: { K: '♚', Q: '♛', R: '♜', B: '♝', N: '♞', P: '♟︎' }, outline: false },
+      { name: 'Contour', sample: '♘', w: { K: '♔', Q: '♕', R: '♖', B: '♗', N: '♘', P: '♙' }, outline: true },
+      { name: 'Mixte', sample: '♝', w: null, outline: false }
+    ];
+    const frames = [{ name: 'Fin', css: '1px solid #5C5C5C' }, { name: 'Épais', css: '12px solid #2E2E2E' }, { name: 'Blanc', css: '10px solid #FFFFFF' }];
+    const B = boards[st.board], S = sets[st.set];
+    const filled = sets[0].w, hollow = sets[1].w;
+    const init = 'rnbqkbnrpppppppp................................PPPPPPPPRNBQKBNR';
+    const squares = init.split('').map((c, i) => {
+      const r = i >> 3, f = i & 7, light = (r + f) % 2 === 0, white = c !== '.' && c === c.toUpperCase();
+      let glyph = '';
+      if (c !== '.') { const t = c.toUpperCase(); glyph = st.set === 1 ? hollow[t] : (st.set === 2 ? (white ? hollow[t] : filled[t]) : filled[t]); }
+      const outlineSet = st.set === 1 || (st.set === 2 && white);
+      return { bg: light ? B.l : B.d, pattern: !light && B.pattern ? B.pattern : 'none', p: glyph,
+        fg: outlineSet ? (light ? '#111111' : (white ? '#FFFFFF' : '#111111')) : (white ? '#FFFFFF' : '#111111'),
+        shadow: white && !outlineSet ? '0 0 1px #111, 0 0 1px #111, 0 0 2px #111' : (outlineSet && !light ? '0 0 2px #111' : 'none') };
+    });
+    const key = st.board + '-' + st.set + '-' + st.frame;
+    const sel = (on) => ({ bg: on ? '#FFFFFF' : '#0E0E0E', fg: on ? '#0E0E0E' : '#FFFFFF', muted: on ? '#4A4A4A' : '#8C8C8C' });
+    return {
+      squares, frame: frames[st.frame].css, boardName: B.name, setName: S.name,
+      boards: boards.map((b, i) => ({ ...b, ...sel(st.board === i), on: st.board === i ? 'true' : 'false', pick: () => this.setState({ board: i }) })),
+      sets: sets.map((s, i) => ({ name: s.name, sample: s.sample, ...sel(st.set === i), on: st.set === i ? 'true' : 'false', pick: () => this.setState({ set: i }) })),
+      frames: frames.map((f, i) => ({ name: f.name, ...sel(st.frame === i), on: st.frame === i ? 'true' : 'false', pick: () => this.setState({ frame: i }) })),
+      equip: () => this.setState({ equipped: key }), equipLabel: st.equipped === key ? 'Équipé ✓' : 'Équiper ce style',
+      unlocks: [
+        { p: '♚', name: 'Plateau Marbre', how: 'Joue 10 parties en style Philosophe.', w: '70%', prog: '7 / 10 parties' },
+        { p: '♜', name: 'Pièces Brutes', how: 'Essaie le style Barbare 5 fois.', w: '40%', prog: '2 / 5 parties' },
+        { p: '♞', name: 'Cadre Labyrinthe', how: 'Explore 7 styles différents.', w: '86%', prog: '6 / 7 styles' },
+        { p: '♗', name: 'Pièces Esquisse', how: 'Termine le chapitre 5 du mode Histoire.', w: '40%', prog: 'Chapitre 2 / 5' }
+      ]
+    };
+  }
+}
+</script>
+<script src="dc-lite.js"></script>
+</body>
+</html>

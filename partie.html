@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blitz&amp;Chill — Partie</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@600;700;800&amp;family=Inter:wght@400;500;600&amp;family=Noto+Sans+Symbols+2&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit}a:hover{opacity:.75}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="dc-template">
+<div style="min-height: 100vh; background: #0E0E0E; color: #FFFFFF; font-family: Inter, sans-serif; font-size: 14px; line-height: 1.5">
+
+<header style="padding: 24px 32px 0">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; padding-bottom: 20px; border-bottom: 1px solid #2E2E2E">
+<a href="index.html" style="font-family: Barlow, sans-serif; font-weight: 800; font-size: 20px; letter-spacing: 0.06em; text-decoration: none; text-transform: uppercase">Blitz&amp;Chill</a>
+<nav aria-label="Navigation principale" style="display: flex; flex-wrap: wrap; gap: 26px; font-family: Barlow, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase">
+<a href="index.html" style="text-decoration: none; color: #A3A3A3">Accueil</a>
+<a href="jouer.html" style="text-decoration: none; color: #FFFFFF">Jouer</a>
+<a href="apprendre.html" style="text-decoration: none; color: #A3A3A3">Apprendre</a>
+<a href="histoire.html" style="text-decoration: none; color: #A3A3A3">Histoire</a>
+<a href="arene.html" style="text-decoration: none; color: #A3A3A3">Arène</a>
+<a href="miroir.html" style="text-decoration: none; color: #A3A3A3">Miroir</a>
+<a href="cosmetiques.html" style="text-decoration: none; color: #A3A3A3">Cosmétiques</a>
+</nav>
+<a href="jouer.html" style="padding: 10px 20px; background: #FFFFFF; color: #0E0E0E; text-decoration: none; font-family: Barlow, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase">Nouvelle partie</a>
+</div>
+</header>
+
+<main style="max-width: 1240px; margin: 0 auto; padding: 32px 32px 56px; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+
+<div style="flex: 0 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: center; gap: 14px; padding: 10px 0">
+<span style="width: 44px; height: 44px; background: #2E2E2E; display: flex; align-items: center; justify-content: center; font-family: 'Noto Sans Symbols 2', sans-serif; font-size: 28px">♛</span>
+<div style="display: flex; flex-direction: column; flex-grow: 1; min-width: 0">
+<span style="font-family: Barlow, sans-serif; font-weight: 800; font-size: 18px; letter-spacing: 0.06em; text-transform: uppercase">Sami <span style="font-weight: 700; font-size: 12px; letter-spacing: 0.16em; color: #A3A3A3">· Bot style Intuitif</span></span>
+<span style="font-family: 'Noto Sans Symbols 2', sans-serif; font-size: 16px; color: #BDBDBD; letter-spacing: 2px; min-height: 22px">{{capByB}}</span>
+</div>
+<span style="padding: 10px 16px; min-width: 92px; text-align: center; font-family: Barlow, sans-serif; font-weight: 800; font-size: 26px; background: {{clockB.bg}}; color: {{clockB.fg}}">{{clockB.t}}</span>
+</div>
+
+<div role="grid" aria-label="Échiquier" style="display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); width: 100%; max-width: 600px; aspect-ratio: 1 / 1; border: 1px solid #5C5C5C">
+<sc-for list="{{squares}}" as="s" hint-placeholder-count="64">
+<button type="button" onClick="{{s.click}}" aria-label="{{s.label}}" style="position: relative; border: none; padding: 0; margin: 0; background: {{s.bg}}; box-shadow: {{s.ring}}; cursor: pointer; display: flex; align-items: center; justify-content: center; aspect-ratio: 1 / 1">
+<span style="font-family: 'Noto Sans Symbols 2', sans-serif; font-size: 52px; line-height: 1; color: {{s.fg}}; text-shadow: {{s.shadow}}">{{s.p}}</span>
+<sc-if value="{{s.dot}}" hint-placeholder-val="{{false}}"><span style="position: absolute; width: 22%; height: 22%; border-radius: 50%; background: rgba(17,17,17,0.45)"></span></sc-if>
+<sc-if value="{{s.cap}}" hint-placeholder-val="{{false}}"><span style="position: absolute; inset: 4px; border-radius: 50%; border: 5px solid rgba(17,17,17,0.45)"></span></sc-if>
+<span style="position: absolute; left: 4px; top: 2px; font-family: Barlow, sans-serif; font-weight: 700; font-size: 11px; color: {{s.coordFg}}">{{s.rank}}</span>
+<span style="position: absolute; right: 4px; bottom: 1px; font-family: Barlow, sans-serif; font-weight: 700; font-size: 11px; color: {{s.coordFg}}">{{s.file}}</span>
+</button>
+</sc-for>
+</div>
+
+<div style="display: flex; align-items: center; gap: 14px; padding: 10px 0">
+<span style="width: 44px; height: 44px; background: #FFFFFF; color: #0E0E0E; display: flex; align-items: center; justify-content: center; font-family: Barlow, sans-serif; font-weight: 800; font-size: 20px">L</span>
+<div style="display: flex; flex-direction: column; flex-grow: 1; min-width: 0">
+<span style="font-family: Barlow, sans-serif; font-weight: 800; font-size: 18px; letter-spacing: 0.06em; text-transform: uppercase">Léo <span style="font-weight: 700; font-size: 12px; letter-spacing: 0.16em; color: #A3A3A3">· Philosophe</span></span>
+<span style="font-family: 'Noto Sans Symbols 2', sans-serif; font-size: 16px; color: #BDBDBD; letter-spacing: 2px; min-height: 22px">{{capByW}}</span>
+</div>
+<span style="padding: 10px 16px; min-width: 92px; text-align: center; font-family: Barlow, sans-serif; font-weight: 800; font-size: 26px; background: {{clockW.bg}}; color: {{clockW.fg}}">{{clockW.t}}</span>
+</div>
+</div>
+
+<aside style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div style="border: 1px solid #2E2E2E; padding: 22px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-family: Barlow, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; color: #A3A3A3">Partie chill · sans elo · {{cadence}}</span>
+<span role="status" style="font-family: Barlow, sans-serif; font-weight: 800; font-size: 30px; line-height: 1.05; text-transform: uppercase">{{statusText}}</span>
+</div>
+
+<div style="border: 1px solid #2E2E2E; display: flex; flex-direction: column">
+<div style="display: flex; justify-content: space-between; padding: 14px 22px; border-bottom: 1px solid #2E2E2E">
+<span style="font-family: Barlow, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase">Coups</span>
+<span style="font-family: Barlow, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.16em; color: #A3A3A3">{{moveCount}}</span>
+</div>
+<div style="height: 220px; overflow-y: auto; padding: 8px 0">
+<sc-if value="{{noMoves}}" hint-placeholder-val="{{false}}"><p style="margin: 0; padding: 10px 22px; color: #8C8C8C">Clique sur une de tes pièces blanches pour voir où elle peut aller.</p></sc-if>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="6">
+<div style="display: grid; grid-template-columns: 44px 1fr 1fr; padding: 5px 22px; background: {{r.bg}}">
+<span style="color: #8C8C8C">{{r.n}}.</span>
+<span style="font-weight: 600">{{r.w}}</span>
+<span style="font-weight: 600">{{r.b}}</span>
+</div>
+</sc-for>
+</div>
+</div>
+
+<div style="border: 1px solid #2E2E2E; padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<span style="font-family: Barlow, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase">Miroir en direct</span>
+<p style="margin: 0; color: #E0E0E0; font-size: 15px">{{mirrorText}}</p>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: #2E2E2E; border: 1px solid #2E2E2E">
+<sc-for list="{{mirrorStats}}" as="m" hint-placeholder-count="4">
+<div style="background: #0E0E0E; padding: 12px 14px; display: flex; flex-direction: column">
+<span style="font-family: Barlow, sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #A3A3A3">{{m.label}}</span>
+<span style="font-family: Barlow, sans-serif; font-weight: 800; font-size: 20px">{{m.v}}</span>
+</div>
+</sc-for>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<button type="button" onClick="{{toggleClock}}" style="padding: 13px 10px; border: 1px solid #5C5C5C; background: transparent; color: #FFFFFF; font-family: Barlow, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; cursor: pointer">{{clockLabel}}</button>
+<button type="button" onClick="{{resign}}" style="padding: 13px 10px; border: 1px solid #5C5C5C; background: transparent; color: #FFFFFF; font-family: Barlow, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; cursor: pointer">Abandonner</button>
+<button type="button" onClick="{{reset}}" style="padding: 13px 10px; border: 1px solid #FFFFFF; background: #FFFFFF; color: #0E0E0E; font-family: Barlow, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; cursor: pointer">Rejouer</button>
+<a href="miroir.html" style="padding: 13px 10px; border: 1px solid #5C5C5C; text-align: center; text-decoration: none; font-family: Barlow, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase">Voir mon miroir</a>
+</div>
+</aside>
+</main>
+</div>
+</template>
+<script type="text/x-dc">
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = this.fresh(); }
+  fresh() {
+    const init = 'rnbqkbnrpppppppp................................PPPPPPPPRNBQKBNR';
+    return { b: init.split('').map((c) => c === '.' ? null : c), turn: 'w', sel: null, castle: { K: true, Q: true, k: true, q: true }, ep: null, hist: [], last: null, status: 'play', check: false, times: { w: 600, b: 600 }, clocks: true };
+  }
+  componentDidMount() { this.timer = setInterval(() => this.tick(), 1000); }
+  componentWillUnmount() { clearInterval(this.timer); clearTimeout(this.botT); }
+  tick() {
+    const s = this.state;
+    if (s.status !== 'play' || !s.clocks || s.hist.length === 0) return;
+    const t = { ...s.times }; t[s.turn] = Math.max(0, t[s.turn] - 1);
+    this.setState({ times: t, status: t[s.turn] === 0 ? (s.turn === 'w' ? 'timeLose' : 'timeWin') : 'play' });
+  }
+  col(p) { return p ? (p === p.toUpperCase() ? 'w' : 'b') : null; }
+  attacks(b, i) {
+    const p = b[i], t = p.toUpperCase(), c = this.col(p), r = i >> 3, f = i & 7, out = [];
+    const add = (rr, ff) => { if (rr >= 0 && rr < 8 && ff >= 0 && ff < 8) out.push(rr * 8 + ff); };
+    if (t === 'P') { const d = c === 'w' ? -1 : 1; add(r + d, f - 1); add(r + d, f + 1); return out; }
+    if (t === 'N') { [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]].forEach(([a, b2]) => add(r + a, f + b2)); return out; }
+    if (t === 'K') { [[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]].forEach(([a, b2]) => add(r + a, f + b2)); return out; }
+    const dirs = t === 'B' ? [[-1,-1],[-1,1],[1,-1],[1,1]] : t === 'R' ? [[-1,0],[1,0],[0,-1],[0,1]] : [[-1,-1],[-1,1],[1,-1],[1,1],[-1,0],[1,0],[0,-1],[0,1]];
+    dirs.forEach(([dr, df]) => { let rr = r + dr, ff = f + df; while (rr >= 0 && rr < 8 && ff >= 0 && ff < 8) { out.push(rr * 8 + ff); if (b[rr * 8 + ff]) break; rr += dr; ff += df; } });
+    return out;
+  }
+  attacked(b, sq, by) { for (let i = 0; i < 64; i++) if (b[i] && this.col(b[i]) === by && this.attacks(b, i).includes(sq)) return true; return false; }
+  kingSq(b, c) { return b.indexOf(c === 'w' ? 'K' : 'k'); }
+  pseudo(st, i) {
+    const b = st.b, p = b[i], c = this.col(p), t = p.toUpperCase(), r = i >> 3, f = i & 7, out = [];
+    if (t === 'P') {
+      const d = c === 'w' ? -1 : 1, start = c === 'w' ? 6 : 1, one = (r + d) * 8 + f;
+      if (r + d >= 0 && r + d < 8 && !b[one]) { out.push({ to: one }); const two = (r + 2 * d) * 8 + f; if (r === start && !b[two]) out.push({ to: two, dbl: true }); }
+      [-1, 1].forEach((df) => { const ff = f + df; if (ff < 0 || ff > 7 || r + d < 0 || r + d > 7) return; const sq = (r + d) * 8 + ff;
+        if (b[sq] && this.col(b[sq]) !== c) out.push({ to: sq }); else if (sq === st.ep) out.push({ to: sq, ep: true }); });
+    } else {
+      this.attacks(b, i).forEach((sq) => { if (!b[sq] || this.col(b[sq]) !== c) out.push({ to: sq }); });
+      if (t === 'K') {
+        const o = c === 'w' ? 'b' : 'w', base = c === 'w' ? 56 : 0, R = c === 'w' ? 'R' : 'r';
+        const kR = c === 'w' ? st.castle.K : st.castle.k, qR = c === 'w' ? st.castle.Q : st.castle.q;
+        if (i === base + 4 && !this.attacked(b, i, o)) {
+          if (kR && !b[base + 5] && !b[base + 6] && b[base + 7] === R && !this.attacked(b, base + 5, o) && !this.attacked(b, base + 6, o)) out.push({ to: base + 6, castle: 'K' });
+          if (qR && !b[base + 3] && !b[base + 2] && !b[base + 1] && b[base] === R && !this.attacked(b, base + 3, o) && !this.attacked(b, base + 2, o)) out.push({ to: base + 2, castle: 'Q' });
+        }
+      }
+    }
+    return out.map((m) => ({ from: i, ...m }));
+  }
+  apply(st, m) {
+    const b = st.b.slice(), p = b[m.from], c = this.col(p);
+    b[m.to] = p; b[m.from] = null;
+    if (m.ep) b[m.to + (c === 'w' ? 8 : -8)] = null;
+    if (m.castle) { const base = c === 'w' ? 56 : 0; if (m.castle === 'K') { b[base + 5] = b[base + 7]; b[base + 7] = null; } else { b[base + 3] = b[base]; b[base] = null; } }
+    if (p === 'P' && m.to < 8) b[m.to] = 'Q';
+    if (p === 'p' && m.to >= 56) b[m.to] = 'q';
+    return b;
+  }
+  legal(st, c) {
+    const o = c === 'w' ? 'b' : 'w', out = [];
+    for (let i = 0; i < 64; i++) if (st.b[i] && this.col(st.b[i]) === c) this.pseudo(st, i).forEach((m) => { const nb = this.apply(st, m); if (!this.attacked(nb, this.kingSq(nb, c), o)) out.push(m); });
+    return out;
+  }
+  name(i) { return 'abcdefgh'[i & 7] + (8 - (i >> 3)); }
+  makeMove(st, m) {
+    const p = st.b[m.from], c = this.col(p), o = c === 'w' ? 'b' : 'w';
+    const captured = !!st.b[m.to] || !!m.ep;
+    const nb = this.apply(st, m);
+    const castle = { ...st.castle };
+    if (p === 'K') { castle.K = false; castle.Q = false; }
+    if (p === 'k') { castle.k = false; castle.q = false; }
+    [[63, 'K'], [56, 'Q'], [7, 'k'], [0, 'q']].forEach(([sq, key]) => { if (m.from === sq || m.to === sq) castle[key] = false; });
+    const next = { ...st, b: nb, turn: o, castle, ep: m.dbl ? (m.from + m.to) / 2 : null, sel: null, last: { from: m.from, to: m.to } };
+    const replies = this.legal(next, o), inCheck = this.attacked(nb, this.kingSq(nb, o), c);
+    const L = { N: 'C', B: 'F', R: 'T', Q: 'D', K: 'R', P: '' }, t = p.toUpperCase();
+    let san = m.castle ? (m.castle === 'K' ? 'O-O' : 'O-O-O') : L[t] + (t === 'P' && captured ? 'abcdefgh'[m.from & 7] : '') + (captured ? 'x' : '') + this.name(m.to) + (t === 'P' && (m.to < 8 || m.to >= 56) ? '=D' : '');
+    if (inCheck) san += replies.length ? '+' : '#';
+    const status = replies.length ? 'play' : (inCheck ? (c === 'w' ? 'win' : 'lose') : 'draw');
+    return { ...next, hist: [...st.hist, { c, san, t, captured, dbl: !!m.dbl, castle: !!m.castle }], status, check: inCheck && replies.length > 0 };
+  }
+  click(i) {
+    const st = this.state;
+    if (st.status !== 'play' || st.turn !== 'w') return;
+    if (st.sel !== null) {
+      const m = this.legal(st, 'w').find((x) => x.from === st.sel && x.to === i);
+      if (m) { const ns = this.makeMove(st, m); this.setState(ns); if (ns.status === 'play') this.botT = setTimeout(() => this.botMove(), 650); return; }
+    }
+    this.setState({ sel: st.b[i] && this.col(st.b[i]) === 'w' && st.sel !== i ? i : null });
+  }
+  botMove() {
+    const st = this.state;
+    if (st.status !== 'play' || st.turn !== 'b') return;
+    const ms = this.legal(st, 'b'); if (!ms.length) return;
+    const val = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
+    let best = ms[0], bs = -1;
+    ms.forEach((m) => { const s = (st.b[m.to] ? val[st.b[m.to].toLowerCase()] * 10 : 0) + (st.b[m.from] === 'p' && m.to >= 56 ? 80 : 0) + Math.random() * 4; if (s > bs) { bs = s; best = m; } });
+    this.setState(this.makeMove(st, best));
+  }
+  fmt(s) { return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+  renderVals() {
+    const st = this.state, G = { K: '♚', Q: '♛', R: '♜', B: '♝', N: '♞', P: '♟︎' };
+    const targets = st.sel !== null ? this.legal(st, 'w').filter((m) => m.from === st.sel).map((m) => m.to) : [];
+    const checkSq = st.check ? this.kingSq(st.b, st.turn) : -1;
+    const squares = st.b.map((p, i) => {
+      const r = i >> 3, f = i & 7, light = (r + f) % 2 === 0;
+      const isLast = st.last && (st.last.from === i || st.last.to === i);
+      const white = p && this.col(p) === 'w';
+      return {
+        bg: st.sel === i ? '#BDBDBD' : isLast ? (light ? '#D2D2D2' : '#6F6F6F') : (light ? '#E8E8E8' : '#8A8A8A'),
+        ring: i === checkSq ? 'inset 0 0 0 4px #111111, inset 0 0 0 7px #FFFFFF' : 'none',
+        p: p ? G[p.toUpperCase()] : '', fg: white ? '#FFFFFF' : '#111111',
+        shadow: white ? '0 0 1px #111, 0 0 1px #111, 0 0 2px #111, 0 2px 3px rgba(0,0,0,0.35)' : '0 1px 2px rgba(0,0,0,0.25)',
+        dot: targets.includes(i) && !p, cap: targets.includes(i) && !!p,
+        rank: f === 0 ? String(8 - r) : '', file: r === 7 ? 'abcdefgh'[f] : '', coordFg: light ? '#6F6F6F' : '#E8E8E8',
+        label: this.name(i) + (p ? ' ' + p : ''), click: () => this.click(i)
+      };
+    });
+    const count = (ch) => st.b.filter((x) => x === ch).length;
+    const lost = (side) => { const init = { p: 8, n: 2, b: 2, r: 2, q: 1 }; let out = '';
+      ['q', 'r', 'b', 'n', 'p'].forEach((k) => { const ch = side === 'b' ? k : k.toUpperCase(); const miss = init[k] - count(ch); for (let j = 0; j < Math.max(0, miss); j++) out += G[k.toUpperCase()]; }); return out; };
+    const rows = [];
+    for (let k = 0; k < st.hist.length; k += 2) rows.push({ n: k / 2 + 1, w: st.hist[k].san, b: st.hist[k + 1] ? st.hist[k + 1].san : '', bg: (k / 2) % 2 ? '#151515' : 'transparent' });
+    const mine = st.hist.filter((h) => h.c === 'w');
+    const firstPawn = mine.find((h) => h.t === 'P');
+    const castleIdx = mine.findIndex((h) => h.castle);
+    const lastMine = mine[mine.length - 1];
+    let mirrorText = 'Prends ton temps. Ici, aucun classement ne bouge : on regarde seulement comment tu joues.';
+    if (lastMine) {
+      if (lastMine.castle) mirrorText = 'Roi à l’abri au coup ' + (castleIdx + 1) + '. Prudence voulue ou habitude ?';
+      else if (lastMine.captured) mirrorText = 'Tu viens de prendre une pièce. Tu cherchais l’échange, ou c’était un réflexe ?';
+      else if (lastMine.dbl) mirrorText = 'Pion avancé de deux cases : tu veux le centre tout de suite.';
+      else if (lastMine.t === 'Q' && mine.length <= 5) mirrorText = 'Ta dame sort tôt. C’est plutôt un réflexe de Barbare.';
+      else if (lastMine.t === 'N' || lastMine.t === 'B') mirrorText = 'Tu développes tes pièces. Un début calme et patient.';
+    }
+    const statusMap = { play: st.turn === 'w' ? (st.check ? 'Échec ! À toi' : 'À toi de jouer') : 'Sami réfléchit…', win: 'Échec et mat, tu gagnes', lose: 'Échec et mat, Sami gagne', draw: 'Pat : partie nulle', resign: 'Tu as abandonné', timeWin: 'Temps écoulé pour Sami', timeLose: 'Ton temps est écoulé' };
+    const clock = (side) => ({ t: st.clocks ? this.fmt(st.times[side]) : '∞', bg: st.turn === side && st.status === 'play' ? '#FFFFFF' : '#1C1C1C', fg: st.turn === side && st.status === 'play' ? '#0E0E0E' : '#BDBDBD' });
+    return {
+      squares, rows, noMoves: st.hist.length === 0, moveCount: Math.ceil(st.hist.length / 2) + ' coups',
+      capByW: lost('b'), capByB: lost('w'), clockW: clock('w'), clockB: clock('b'),
+      statusText: statusMap[st.status], cadence: st.clocks ? '10 min' : 'sans pendule',
+      mirrorText,
+      mirrorStats: [
+        { label: 'Premier pion', v: firstPawn ? (firstPawn.dbl ? '2 cases' : '1 case') : '—' },
+        { label: 'Prises', v: String(mine.filter((h) => h.captured).length) },
+        { label: 'Roque', v: castleIdx >= 0 ? 'Coup ' + (castleIdx + 1) : 'Pas encore' },
+        { label: 'Fous', v: count('B') + ' / 2' }
+      ],
+      clockLabel: st.clocks ? 'Couper la pendule' : 'Remettre la pendule',
+      toggleClock: () => this.setState({ clocks: !st.clocks }),
+      resign: () => { if (st.status === 'play') this.setState({ status: 'resign', sel: null }); },
+      reset: () => { clearTimeout(this.botT); this.setState(this.fresh()); }
+    };
+  }
+}
+</script>
+<script src="dc-lite.js"></script>
+</body>
+</html>

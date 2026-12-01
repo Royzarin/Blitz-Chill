@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blitz&amp;Chill — Partie de classement</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@600;700;800&amp;family=Inter:wght@400;500;600&amp;family=Noto+Sans+Symbols+2&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit}a:hover{opacity:.75}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="dc-template">
+<div style="min-height: 100vh; background: #0E0E0E; color: #FFFFFF; font-family: Inter, sans-serif; font-size: 14px; line-height: 1.55">
+
+<header style="padding: 24px 32px 0">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; padding-bottom: 20px; border-bottom: 1px solid #2E2E2E">
+<a href="index.html" style="font-family: Barlow, sans-serif; font-weight: 800; font-size: 20px; letter-spacing: 0.06em; text-decoration: none; text-transform: uppercase">Blitz&amp;Chill</a>
+<nav aria-label="Navigation principale" style="display: flex; flex-wrap: wrap; gap: 26px; font-family: Barlow, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase">
+<a href="index.html" style="text-decoration: none; color: #A3A3A3">Accueil</a>
+<a href="jouer.html" style="text-decoration: none; color: #FFFFFF">Jouer</a>
+<a href="apprendre.html" style="text-decoration: none; color: #A3A3A3">Apprendre</a>
+<a href="histoire.html" style="text-decoration: none; color: #A3A3A3">Histoire</a>
+<a href="arene.html" style="text-decoration: none; color: #A3A3A3">Arène</a>
+<a href="miroir.html" style="text-decoration: none; color: #A3A3A3">Miroir</a>
+<a href="cosmetiques.html" style="text-decoration: none; color: #A3A3A3">Cosmétiques</a>
+</nav>
+<a href="jouer.html" style="padding: 10px 20px; background: #FFFFFF; color: #0E0E0E; text-decoration: none; font-family: Barlow, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase">Jouer</a>
+</div>
+</header>
+
+<sc-if value="{{isIntro}}" hint-placeholder-val="{{true}}">
+<main style="max-width: 1240px; margin: 0 auto; padding: 72px 32px 96px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px">
+<p style="margin: 0; font-family: Barlow, sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.5em; text-transform: uppercase; color: #A3A3A3">Pas d'elo · ton résultat, c'est ton style</p>
+<h1 style="margin: 0; font-family: Barlow, sans-serif; font-weight: 800; font-size: 88px; line-height: 0.95; text-transform: uppercase">Partie de classement</h1>
+<p style="margin: 0; max-width: 620px; color: #C7C7C7; font-size: 16px">Joue une partie contre un bot équilibré, au moins 12 coups. On mesure ce que tu fais vraiment : tes prises, tes risques, ton roque, ton ouverture, ton temps de réflexion… Puis on calcule ton style parmi les 9.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1px; background: #2E2E2E; border: 1px solid #2E2E2E; width: 100%; max-width: 900px; margin-top: 24px; text-align: left">
+<sc-for list="{{how}}" as="h" hint-placeholder-count="3">
+<div style="background: #0E0E0E; padding: 24px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-family: Barlow, sans-serif; font-weight: 800; font-size: 40px; line-height: 1">{{h.n}}</span>
+<span style="font-family: Barlow, sans-serif; font-weight: 800; font-size: 17px; letter-spacing: 0.04em; text-transform: uppercase">{{h.t}}</span>
+<span style="color: #BDBDBD; font-size: 13px">{{h.d}}</span>
+</div>
+</sc-for>
+</div>
+<p style="margin: 8px 0 0; color: #8C8C8C; font-size: 13px">{{savedNote}}</p>
+<button type="button" onClick="{{start}}" style="margin-top: 12px; padding: 18px 36px; border: none; background: #FFFFFF; color: #0E0E0E; cursor: pointer; font-family: Barlow, sans-serif; font-weight: 800; font-size: 15px; letter-spacing: 0.2em; text-transform: uppercase">Commencer la partie</button>
+</main>
+</sc-if>
+
+<sc-if value="{{isPlay}}" hint-placeholder-val="{{false}}">
+<main style="max-width: 1240px; margin: 0 auto; padding: 32px 32px 56px; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+<div style="flex: 0 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: center; gap: 14px; padding: 8px 0">
+<span style="width: 44px; height: 44px; background: #2E2E2E; display: flex; align-items: center; justify-content: center; font-family: 'Noto Sans Symbols 2', sans-serif; font-size: 28px">♞</span>
+<span style="font-family: Barlow, sans-serif; font-weight: 800; font-size: 18px; letter-spacing: 0.06em; text-transform: uppercase; flex-grow: 1">Bot de classement <span style="font-weight: 700; font-size: 12px; letter-spacing: 0.16em; color: #A3A3A3">· équilibré</span></span>
+<span style="font-family: 'Noto Sans Symbols 2', sans-serif; font-size: 16px; color: #BDBDBD">{{capByB}}</span>
+</div>
+<div role="grid" aria-label="Échiquier" style="display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); width: 100%; max-width: 600px; aspect-ratio: 1 / 1; border: 1px solid #5C5C5C">
+<sc-for list="{{squares}}" as="s" hint-placeholder-count="64">
+<button type="button" onClick="{{s.click}}" aria-label="{{s.label}}" style="position: relative; border: none; padding: 0; background: {{s.bg}}; box-shadow: {{s.ring}}; cursor: pointer; display: flex; align-items: center; justify-content: center; aspect-ratio: 1 / 1">
+<span style="font-family: 'Noto Sans Symbols 2', sans-serif; font-size: 52px; line-height: 1; color: {{s.fg}}; text-shadow: {{s.shadow}}">{{s.p}}</span>
+<sc-if value="{{s.dot}}" hint-placeholder-val="{{false}}"><span style="position: absolute; width: 22%; height: 22%; border-radius: 50%; background: rgba(17,17,17,0.45)"></span></sc-if>
+<sc-if value="{{s.cap}}" hint-placeholder-val="{{false}}"><span style="position: absolute; inset: 4px; border-radius: 50%; border: 5px solid rgba(17,17,17,0.45)"></span></sc-if>
+<span style="position: absolute; left: 4px; top: 2px; font-family: Barlow, sans-serif; font-weight: 700; font-size: 11px; color: {{s.coordFg}}">{{s.rank}}</span>
+<span style="position: absolute; right: 4px; bottom: 1px; font-family: Barlow, sans-serif; font-weight: 700; font-size: 11px; color: {{s.coordFg}}">{{s.file}}</span>
+</button>
+</sc-for>
+</div>
+<div style="display: flex; align-items: center; gap: 14px; padding: 8px 0">
+<span style="width: 44px; height: 44px; background: #FFFFFF; color: #0E0E0E; display: flex; align-items: center; justify-content: center; font-family: Barlow, sans-serif; font-weight: 800; font-size: 20px">L</span>
+<span style="font-family: Barlow, sans-serif; font-weight: 800; font-size: 18px; letter-spacing: 0.06em; text-transform: uppercase; flex-grow: 1">Toi <span style="font-weight: 700; font-size: 12px; letter-spacing: 0.16em; color: #A3A3A3">· style en cours de calcul</span></span>
+<span style="font-family: 'Noto Sans Symbols 2', sans-serif; font-size: 16px; color: #BDBDBD">{{capByW}}</span>
+</div>
+</div>
+
+<aside style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div style="border: 1px solid #2E2E2E; padding: 22px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: Barlow, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; color: #A3A3A3">Partie de classement</span>
+<span role="status" style="font-family: Barlow, sans-serif; font-weight: 800; font-size: 30px; line-height: 1.05; text-transform: uppercase">{{statusText}}</span>
+<div style="display: flex; justify-content: space-between; font-family: Barlow, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #BDBDBD"><span>Tes coups</span><span>{{myMoves}} / 12 minimum</span></div>
+<div style="height: 4px; background: #2E2E2E"><div style="height: 4px; background: #FFFFFF; width: {{progressW}}"></div></div>
+</div>
+<div style="border: 1px solid #2E2E2E; padding: 22px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-family: Barlow, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase">Ce qu'on mesure en direct</span>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: #2E2E2E; border: 1px solid #2E2E2E">
+<sc-for list="{{live}}" as="m" hint-placeholder-count="6">
+<div style="background: #0E0E0E; padding: 12px 14px; display: flex; flex-direction: column">
+<span style="font-family: Barlow, sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #A3A3A3">{{m.label}}</span>
+<span style="font-family: Barlow, sans-serif; font-weight: 800; font-size: 20px">{{m.v}}</span>
+</div>
+</sc-for>
+</div>
+</div>
+<div style="border: 1px solid #2E2E2E; display: flex; flex-direction: column">
+<span style="padding: 14px 22px; border-bottom: 1px solid #2E2E2E; font-family: Barlow, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase">Coups</span>
+<div style="height: 150px; overflow-y: auto; padding: 8px 0">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="4">
+<div style="display: grid; grid-template-columns: 44px 1fr 1fr; padding: 4px 22px; background: {{r.bg}}"><span style="color: #8C8C8C">{{r.n}}.</span><span style="font-weight: 600">{{r.w}}</span><span style="font-weight: 600">{{r.b}}</span></div>
+</sc-for>
+</div>
+</div>
+<button type="button" onClick="{{finish}}" style="padding: 17px; border: 1px solid {{finishBorder}}; background: {{finishBg}}; color: {{finishFg}}; cursor: pointer; font-family: Barlow, sans-serif; font-weight: 800; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase">{{finishLabel}}</button>
+</aside>
+</main>
+</sc-if>
+
+<sc-if value="{{isResult}}" hint-placeholder-val="{{false}}">
+<main style="display: flex; flex-direction: column">
+<section style="max-width: 1240px; margin: 0 auto; padding: 64px 32px 72px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 64px">
+<span aria-hidden="true" style="font-family: 'Noto Sans Symbols 2', sans-serif; font-size: 260px; line-height: 0.85; color: #F2F2F2">{{res.p}}</span>
+<div style="flex: 1 1 380px; min-width: 0; max-width: 560px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-family: Barlow, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; color: #A3A3A3">Résultat de ta partie de classement</span>
+<div style="display: flex; flex-direction: column">
+<span style="font-family: Barlow, sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.24em; color: #A3A3A3">TU JOUES EN</span>
+<h1 style="margin: 0; font-family: Barlow, sans-serif; font-weight: 800; font-size: 80px; line-height: 0.95; text-transform: uppercase">{{res.name}}</h1>
+</div>
+<p style="margin: 0; color: #E0E0E0; font-size: 16px">{{res.desc}}</p>
+<p style="margin: 0; color: #8C8C8C; font-size: 13px">{{res.note}}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px">
+<a href="miroir.html" style="padding: 15px 30px; background: #FFFFFF; color: #0E0E0E; text-decoration: none; font-family: Barlow, sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase">Voir mon miroir</a>
+<button type="button" onClick="{{again}}" style="padding: 14px 29px; border: 1px solid #5C5C5C; background: transparent; color: #FFFFFF; cursor: pointer; font-family: Barlow, sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase">Rejouer une partie de classement</button>
+</div>
+</div>
+</section>
+<section style="background: #FFFFFF; color: #111111; padding: 80px 32px 96px">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 64px">
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<span style="font-family: Barlow, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase; color: #555555">Cette partie</span>
+<h2 style="margin: 0 0 10px; font-family: Barlow, sans-serif; font-weight: 800; font-size: 44px; line-height: 1; text-transform: uppercase">Tes 9 styles</h2>
+<sc-for list="{{res.bars}}" as="b" hint-placeholder-count="9">
+<div style="display: grid; grid-template-columns: 140px 1fr 48px; gap: 14px; align-items: center">
+<span style="font-family: Barlow, sans-serif; font-weight: 800; font-size: 15px; letter-spacing: 0.06em; text-transform: uppercase">{{b.name}}</span>
+<div style="height: 6px; background: #E3E3E3"><div style="height: 6px; background: #111111; width: {{b.w}}"></div></div>
+<span style="font-family: Barlow, sans-serif; font-weight: 800; font-size: 15px; text-align: right">{{b.v}}</span>
+</div>
+</sc-for>
+</div>
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<span style="font-family: Barlow, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase; color: #555555">Pourquoi ce résultat</span>
+<h2 style="margin: 0 0 10px; font-family: Barlow, sans-serif; font-weight: 800; font-size: 44px; line-height: 1; text-transform: uppercase">Ce qu'on a vu</h2>
+<sc-for list="{{res.obs}}" as="o" hint-placeholder-count="5">
+<div style="padding: 14px 0; border-top: 1px solid #CFCFCF; font-size: 15px">{{o}}</div>
+</sc-for>
+</div>
+</div>
+</section>
+</main>
+</sc-if>
+</div>
+</template>
+<script type="text/x-dc">
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { phase: 'intro', ...this.fresh(), res: null, savedCount: this.loadProfile() ? this.loadProfile().games.length : 0 }; }
+  STYLES() { return [
+    ['Fantôme', '♟︎', 'Tu joues discret : peu de prises, des manœuvres calmes, tu avances sans te montrer.'],
+    ['Barbare', '♜', 'Tu attaques : prises, échecs, pièces envoyées dans le camp adverse.'],
+    ['Sniper', '♝', 'Tu frappes de loin : tes prises viennent de tes fous, tours et dame, au bon moment.'],
+    ['Anarchiste', '♞', 'Tu sors des sentiers battus : ouvertures étranges et prises de risque.'],
+    ['Philosophe', '♚', 'Tu prends ton temps, tu explores avec toutes tes pièces et tu évites les échanges.'],
+    ['Intuitif', '♛', 'Tu joues vite et au feeling, avec un rythme régulier.'],
+    ['Théoricien', '♗', 'Ouverture classique, roque rapide, centre occupé : tu joues selon les principes.'],
+    ['Combattant', '♖', 'Tu ne lâches rien, même quand tu es en retard de matériel.'],
+    ['Chirurgien', '♘', 'Tes échanges sont propres et rentables, tu prends peu de risques.']
+  ]; }
+  loadProfile() { try { const p = JSON.parse(localStorage.getItem('bc_profile') || 'null'); if (p && p.games && p.games.length) return p; } catch (e) {} return null; }
+  saveGame(g) { try { const p = this.loadProfile() || { games: [] }; p.games.push(g); p.games = p.games.slice(-10); localStorage.setItem('bc_profile', JSON.stringify(p)); return p.games.length; } catch (e) { return 0; } }
+  fresh() { return { b: 'rnbqkbnrpppppppp................................PPPPPPPPRNBQKBNR'.split('').map((c) => c === '.' ? null : c), turn: 'w', sel: null, castle: { K: true, Q: true, k: true, q: true }, ep: null, hist: [], last: null, status: 'play', check: false }; }
+  componentWillUnmount() { clearTimeout(this.botT); }
+  col(p) { return p ? (p === p.toUpperCase() ? 'w' : 'b') : null; }
+  val(p) { return { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 }[p.toLowerCase()]; }
+  balance(b) { let s = 0; b.forEach((p) => { if (p) s += this.col(p) === 'w' ? this.val(p) : -this.val(p); }); return s; }
+  attacks(b, i) {
+    const p = b[i], t = p.toUpperCase(), c = this.col(p), r = i >> 3, f = i & 7, out = [];
+    const add = (rr, ff) => { if (rr >= 0 && rr < 8 && ff >= 0 && ff < 8) out.push(rr * 8 + ff); };
+    if (t === 'P') { const d = c === 'w' ? -1 : 1; add(r + d, f - 1); add(r + d, f + 1); return out; }
+    if (t === 'N') { [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]].forEach(([a, b2]) => add(r + a, f + b2)); return out; }
+    if (t === 'K') { [[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]].forEach(([a, b2]) => add(r + a, f + b2)); return out; }
+    const dirs = t === 'B' ? [[-1,-1],[-1,1],[1,-1],[1,1]] : t === 'R' ? [[-1,0],[1,0],[0,-1],[0,1]] : [[-1,-1],[-1,1],[1,-1],[1,1],[-1,0],[1,0],[0,-1],[0,1]];
+    dirs.forEach(([dr, df]) => { let rr = r + dr, ff = f + df; while (rr >= 0 && rr < 8 && ff >= 0 && ff < 8) { out.push(rr * 8 + ff); if (b[rr * 8 + ff]) break; rr += dr; ff += df; } });
+    return out;
+  }
+  attacked(b, sq, by) { for (let i = 0; i < 64; i++) if (b[i] && this.col(b[i]) === by && this.attacks(b, i).includes(sq)) return true; return false; }
+  kingSq(b, c) { return b.indexOf(c === 'w' ? 'K' : 'k'); }
+  pseudo(st, i) {
+    const b = st.b, p = b[i], c = this.col(p), t = p.toUpperCase(), r = i >> 3, f = i & 7, out = [];
+    if (t === 'P') {
+      const d = c === 'w' ? -1 : 1, start = c === 'w' ? 6 : 1, one = (r + d) * 8 + f;
+      if (r + d >= 0 && r + d < 8 && !b[one]) { out.push({ to: one }); const two = (r + 2 * d) * 8 + f; if (r === start && !b[two]) out.push({ to: two, dbl: true }); }
+      [-1, 1].forEach((df) => { const ff = f + df; if (ff < 0 || ff > 7 || r + d < 0 || r + d > 7) return; const sq = (r + d) * 8 + ff;
+        if (b[sq] && this.col(b[sq]) !== c) out.push({ to: sq }); else if (sq === st.ep) out.push({ to: sq, ep: true }); });
+    } else {
+      this.attacks(b, i).forEach((sq) => { if (!b[sq] || this.col(b[sq]) !== c) out.push({ to: sq }); });
+      if (t === 'K') {
+        const o = c === 'w' ? 'b' : 'w', base = c === 'w' ? 56 : 0, R = c === 'w' ? 'R' : 'r';
+        const kR = c === 'w' ? st.castle.K : st.castle.k, qR = c === 'w' ? st.castle.Q : st.castle.q;
+        if (i === base + 4 && !this.attacked(b, i, o)) {
+          if (kR && !b[base + 5] && !b[base + 6] && b[base + 7] === R && !this.attacked(b, base + 5, o) && !this.attacked(b, base + 6, o)) out.push({ to: base + 6, castle: 'K' });
+          if (qR && !b[base + 3] && !b[base + 2] && !b[base + 1] && b[base] === R && !this.attacked(b, base + 3, o) && !this.attacked(b, base + 2, o)) out.push({ to: base + 2, castle: 'Q' });
+        }
+      }
+    }
+    return out.map((m) => ({ from: i, ...m }));
+  }
+  apply(st, m) {
+    const b = st.b.slice(), p = b[m.from], c = this.col(p);
+    b[m.to] = p; b[m.from] = null;
+    if (m.ep) b[m.to + (c === 'w' ? 8 : -8)] = null;
+    if (m.castle) { const base = c === 'w' ? 56 : 0; if (m.castle === 'K') { b[base + 5] = b[base + 7]; b[base + 7] = null; } else { b[base + 3] = b[base]; b[base] = null; } }
+    if (p === 'P' && m.to < 8) b[m.to] = 'Q';
+    if (p === 'p' && m.to >= 56) b[m.to] = 'q';
+    return b;
+  }
+  legal(st, c) {
+    const o = c === 'w' ? 'b' : 'w', out = [];
+    for (let i = 0; i < 64; i++) if (st.b[i] && this.col(st.b[i]) === c) this.pseudo(st, i).forEach((m) => { const nb = this.apply(st, m); if (!this.attacked(nb, this.kingSq(nb, c), o)) out.push(m); });
+    return out;
+  }
+  name(i) { return 'abcdefgh'[i & 7] + (8 - (i >> 3)); }
+  makeMove(st, m, think) {
+    const p = st.b[m.from], c = this.col(p), o = c === 'w' ? 'b' : 'w';
+    const capPiece = st.b[m.to] || (m.ep ? (c === 'w' ? 'p' : 'P') : null);
+    const balBefore = this.balance(st.b);
+    const nb = this.apply(st, m);
+    const castle = { ...st.castle };
+    if (p === 'K') { castle.K = false; castle.Q = false; }
+    if (p === 'k') { castle.k = false; castle.q = false; }
+    [[63, 'K'], [56, 'Q'], [7, 'k'], [0, 'q']].forEach(([sq, key]) => { if (m.from === sq || m.to === sq) castle[key] = false; });
+    const next = { ...st, b: nb, turn: o, castle, ep: m.dbl ? (m.from + m.to) / 2 : null, sel: null, last: { from: m.from, to: m.to } };
+    const replies = this.legal(next, o), inCheck = this.attacked(nb, this.kingSq(nb, o), c);
+    const L = { N: 'C', B: 'F', R: 'T', Q: 'D', K: 'R', P: '' }, t = p.toUpperCase();
+    let san = m.castle ? (m.castle === 'K' ? 'O-O' : 'O-O-O') : L[t] + (t === 'P' && capPiece ? 'abcdefgh'[m.from & 7] : '') + (capPiece ? 'x' : '') + this.name(m.to) + (t === 'P' && (m.to < 8 || m.to >= 56) ? '=D' : '');
+    if (inCheck) san += replies.length ? '+' : '#';
+    const status = replies.length ? 'play' : (inCheck ? (c === 'w' ? 'win' : 'lose') : 'draw');
+    const rec = { c, san, t, from: m.from, to: m.to, captured: !!capPiece, capV: capPiece ? this.val(capPiece) : 0, movV: this.val(p), check: inCheck, dbl: !!m.dbl, castle: !!m.castle,
+      dist: Math.max(Math.abs((m.from >> 3) - (m.to >> 3)), Math.abs((m.from & 7) - (m.to & 7))), fwd: c === 'w' ? (m.from >> 3) - (m.to >> 3) : (m.to >> 3) - (m.from >> 3),
+      risky: c === 'w' && this.val(p) >= 3 && this.attacked(nb, m.to, 'b') && !this.attacked(nb, m.to, 'w'), bal: balBefore, think: think || 0 };
+    return { ...next, hist: [...st.hist, rec], status, check: inCheck && replies.length > 0 };
+  }
+  start() { this.turnStart = Date.now(); this.setState({ phase: 'play', ...this.fresh() }); }
+  click(i) {
+    const st = this.state;
+    if (st.phase !== 'play' || st.status !== 'play' || st.turn !== 'w') return;
+    if (st.sel !== null) {
+      const m = this.legal(st, 'w').find((x) => x.from === st.sel && x.to === i);
+      if (m) {
+        const ns = this.makeMove(st, m, (Date.now() - (this.turnStart || Date.now())) / 1000);
+        this.setState(ns);
+        if (ns.status === 'play') this.botT = setTimeout(() => this.botMove(), 550); else this.botT = setTimeout(() => this.finish(), 1200);
+        return;
+      }
+    }
+    this.setState({ sel: st.b[i] && this.col(st.b[i]) === 'w' && st.sel !== i ? i : null });
+  }
+  botMove() {
+    const st = this.state;
+    if (st.phase !== 'play' || st.status !== 'play' || st.turn !== 'b') return;
+    const ms = this.legal(st, 'b'); if (!ms.length) return;
+    let best = ms[0], bs = -1e9;
+    ms.forEach((m) => {
+      const nb = this.apply(st, m);
+      let s = (st.b[m.to] ? this.val(st.b[m.to]) : 0) + (st.b[m.from] === 'p' && m.to >= 56 ? 8 : 0);
+      let worst = 0;
+      for (let i = 0; i < 64; i++) if (nb[i] && this.col(nb[i]) === 'w') this.attacks(nb, i).forEach((sq) => {
+        if (nb[sq] && this.col(nb[sq]) === 'b' && nb[sq] !== 'k') { const v = this.val(nb[sq]), net = this.attacked(nb, sq, 'b') ? v - this.val(nb[i]) : v; if (net > worst) worst = net; }
+      });
+      s -= worst * 0.9;
+      if (this.attacked(nb, this.kingSq(nb, 'w'), 'b')) s += 0.3;
+      s += Math.random() * 0.6;
+      if (s > bs) { bs = s; best = m; }
+    });
+    const ns = this.makeMove(st, best);
+    this.setState(ns);
+    this.turnStart = Date.now();
+    if (ns.status !== 'play') this.botT = setTimeout(() => this.finish(), 1200);
+  }
+  analyse(hist, b) {
+    const mine = hist.filter((h) => h.c === 'w'), N = Math.max(1, mine.length), cl = (x) => Math.max(0, Math.min(1, x));
+    const caps = mine.filter((h) => h.captured), capRate = caps.length / N;
+    const checks = mine.filter((h) => h.check).length;
+    const enemyHalf = mine.filter((h) => (h.to >> 3) <= 3).length / N;
+    const earlyQueen = mine.slice(0, 6).some((h) => h.t === 'Q');
+    const castleMove = mine.findIndex((h) => h.castle) + 1;
+    const dblEarly = mine.slice(0, 8).filter((h) => h.dbl).length;
+    const risky = mine.filter((h) => h.risky).length, riskRate = risky / N;
+    const longCaps = caps.filter((h) => h.dist >= 3).length, longRate = longCaps / Math.max(1, caps.length);
+    const rangedRate = caps.filter((h) => 'BRQ'.includes(h.t)).length / Math.max(1, caps.length);
+    const retreats = mine.filter((h) => h.fwd < 0).length / N;
+    const knightShare = mine.filter((h) => h.t === 'N').length / N;
+    const variety = new Set(mine.map((h) => h.t)).size / 6;
+    const th = mine.map((h) => h.think), avg = th.reduce((a, x) => a + x, 0) / N;
+    const std = Math.sqrt(th.reduce((a, x) => a + (x - avg) * (x - avg), 0) / N);
+    const fastRate = th.filter((x) => x < 3).length / N, slowRate = th.filter((x) => x > 10).length / N;
+    const first = mine[0];
+    const openingStd = !!first && ['e4', 'd4', 'c4', 'Cf3'].includes(first.san.replace(/[+#]/, ''));
+    const offbeat = mine.slice(0, 4).filter((h) => (h.t === 'P' && [0, 1, 6, 7].includes(h.from & 7)) || (h.t === 'N' && [0, 7].includes(h.to & 7)) || (h.t === 'K' && !h.castle) || h.t === 'Q').length;
+    const even = caps.filter((h) => h.capV >= h.movV).length / Math.max(1, caps.length);
+    const matFinal = this.balance(b);
+    const downPlay = mine.filter((h) => h.bal <= -3).length / N;
+    const raw = [
+      0.4 * (1 - cl(capRate * 3)) + 0.3 * cl(retreats * 3) + 0.3 * cl(knightShare * 2.5),
+      0.35 * cl(capRate * 3) + 0.25 * enemyHalf + 0.2 * (earlyQueen ? 1 : 0) + 0.2 * cl(checks / 3),
+      (0.45 * longRate + 0.3 * rangedRate + 0.25 * (1 - cl(riskRate * 3))) * (caps.length ? 1 : 0.4),
+      0.5 * cl(offbeat / 2) + 0.3 * cl(riskRate * 3) + 0.2 * (openingStd ? 0 : 1),
+      0.4 * cl(slowRate * 2) + 0.3 * variety + 0.3 * (1 - cl(capRate * 3)),
+      0.6 * fastRate + 0.4 * (1 - cl(std / 10)),
+      0.45 * (openingStd ? 1 : 0) + 0.35 * (castleMove && castleMove <= 10 ? 1 : 0) + 0.2 * cl(dblEarly / 2),
+      0.6 * cl(downPlay * 2) + 0.4 * cl(N / 40),
+      0.5 * even * (caps.length ? 1 : 0.3) + 0.3 * (matFinal > 0 ? cl(matFinal / 6) : 0) + 0.2 * (1 - cl(riskRate * 3))
+    ];
+    const scores = raw.map((v) => Math.max(5, Math.round(cl(v) * 100)));
+    const obs = [];
+    obs.push(caps.length + ' prise' + (caps.length > 1 ? 's' : '') + ' en ' + mine.length + ' coups (' + Math.round(capRate * 100) + ' %).');
+    if (first) obs.push('Premier coup : ' + first.san + (openingStd ? ' (ouverture classique).' : ' (ouverture peu courante).'));
+    obs.push(castleMove ? 'Tu as roqué au coup ' + castleMove + '.' : 'Tu n’as pas roqué.');
+    obs.push('Temps de réflexion moyen : ' + avg.toFixed(1) + ' s par coup' + (fastRate > 0.6 ? ', plutôt rapide.' : slowRate > 0.3 ? ', tu prends ton temps.' : '.'));
+    if (earlyQueen) obs.push('Ta dame est sortie avant ton 6e coup.');
+    if (checks) obs.push(checks + ' échec' + (checks > 1 ? 's' : '') + ' donné' + (checks > 1 ? 's' : '') + '.');
+    if (risky) obs.push(risky + ' coup' + (risky > 1 ? 's' : '') + ' où tu as laissé une pièce sans protection.');
+    if (longCaps) obs.push(longCaps + ' prise' + (longCaps > 1 ? 's' : '') + ' à longue distance.');
+    if (downPlay > 0) obs.push('Tu as continué à te battre avec du matériel en moins.');
+    const firstPawn = mine.find((h) => h.t === 'P');
+    const sig = { caps: caps.length, n: mine.length, pawnDbl: firstPawn ? firstPawn.dbl : null, bishops: b.filter((x) => x === 'B').length, castle: castleMove, think: Math.round(avg * 10) / 10 };
+    return { scores, obs, sig };
+  }
+  finish() {
+    const st = this.state;
+    if (st.phase !== 'play') return;
+    const mine = st.hist.filter((h) => h.c === 'w').length;
+    if (st.status === 'play' && mine < 12) return;
+    clearTimeout(this.botT);
+    const a = this.analyse(st.hist, st.b);
+    const count = this.saveGame({ ...a, date: new Date().toISOString() });
+    this.setState({ phase: 'result', res: a, savedCount: count });
+  }
+  renderVals() {
+    const st = this.state, S = this.STYLES(), G = { K: '♚', Q: '♛', R: '♜', B: '♝', N: '♞', P: '♟︎' };
+    const out = { isIntro: st.phase === 'intro', isPlay: st.phase === 'play', isResult: st.phase === 'result',
+      how: [
+        { n: '01', t: 'Tu joues', d: 'Une partie contre un bot équilibré, sans pendule ni pression. 12 coups minimum.' },
+        { n: '02', t: 'On mesure', d: 'Prises, échecs, risques, roque, ouverture, retraites, temps de réflexion, matériel…' },
+        { n: '03', t: 'Ton style', d: 'Ton score pour chacun des 9 styles, avec les raisons. Il s’affine à chaque partie.' }
+      ],
+      savedNote: st.savedCount ? 'Tu as déjà ' + st.savedCount + ' partie' + (st.savedCount > 1 ? 's' : '') + ' de classement : celle-ci affinera ton miroir.' : 'Ton résultat est enregistré dans ce navigateur.',
+      start: () => this.start(), again: () => this.start() };
+    if (st.phase === 'play') {
+      const targets = st.sel !== null ? this.legal(st, 'w').filter((m) => m.from === st.sel).map((m) => m.to) : [];
+      const checkSq = st.check ? this.kingSq(st.b, st.turn) : -1;
+      out.squares = st.b.map((p, i) => {
+        const r = i >> 3, f = i & 7, light = (r + f) % 2 === 0, white = p && this.col(p) === 'w';
+        const isLast = st.last && (st.last.from === i || st.last.to === i);
+        return { bg: st.sel === i ? '#BDBDBD' : isLast ? (light ? '#D2D2D2' : '#6F6F6F') : (light ? '#E8E8E8' : '#8A8A8A'),
+          ring: i === checkSq ? 'inset 0 0 0 4px #111111, inset 0 0 0 7px #FFFFFF' : 'none',
+          p: p ? G[p.toUpperCase()] : '', fg: white ? '#FFFFFF' : '#111111',
+          shadow: white ? '0 0 1px #111, 0 0 1px #111, 0 0 2px #111, 0 2px 3px rgba(0,0,0,0.35)' : '0 1px 2px rgba(0,0,0,0.25)',
+          dot: targets.includes(i) && !p, cap: targets.includes(i) && !!p,
+          rank: f === 0 ? String(8 - r) : '', file: r === 7 ? 'abcdefgh'[f] : '', coordFg: light ? '#6F6F6F' : '#E8E8E8',
+          label: this.name(i) + (p ? ' ' + p : ''), click: () => this.click(i) };
+      });
+      const lost = (side) => { const init = { p: 8, n: 2, b: 2, r: 2, q: 1 }; let s = ''; ['q', 'r', 'b', 'n', 'p'].forEach((k) => { const ch = side === 'b' ? k : k.toUpperCase(); const miss = init[k] - st.b.filter((x) => x === ch).length; for (let j = 0; j < Math.max(0, miss); j++) s += G[k.toUpperCase()]; }); return s; };
+      out.capByW = lost('b'); out.capByB = lost('w');
+      const mine = st.hist.filter((h) => h.c === 'w');
+      out.myMoves = mine.length; out.progressW = Math.min(100, Math.round(mine.length / 12 * 100)) + '%';
+      const map = { play: st.turn === 'w' ? (st.check ? 'Échec ! À toi' : 'À toi de jouer') : 'Le bot réfléchit…', win: 'Échec et mat, tu gagnes', lose: 'Échec et mat', draw: 'Pat : partie nulle' };
+      out.statusText = map[st.status];
+      const castleIdx = mine.findIndex((h) => h.castle);
+      const avg = mine.length ? mine.reduce((a, h) => a + h.think, 0) / mine.length : 0;
+      out.live = [
+        { label: 'Prises', v: String(mine.filter((h) => h.captured).length) },
+        { label: 'Échecs donnés', v: String(mine.filter((h) => h.check).length) },
+        { label: 'Roque', v: castleIdx >= 0 ? 'Coup ' + (castleIdx + 1) : 'Pas encore' },
+        { label: 'Risques pris', v: String(mine.filter((h) => h.risky).length) },
+        { label: 'Réflexion moy.', v: avg.toFixed(1) + ' s' },
+        { label: 'Matériel', v: (this.balance(st.b) > 0 ? '+' : '') + this.balance(st.b) }
+      ];
+      const rows = []; for (let k = 0; k < st.hist.length; k += 2) rows.push({ n: k / 2 + 1, w: st.hist[k].san, b: st.hist[k + 1] ? st.hist[k + 1].san : '', bg: (k / 2) % 2 ? '#151515' : 'transparent' });
+      out.rows = rows;
+      const ready = mine.length >= 12 || st.status !== 'play';
+      out.finish = () => this.finish();
+      out.finishLabel = ready ? 'Terminer et voir mon style' : 'Encore ' + (12 - mine.length) + ' coup' + (12 - mine.length > 1 ? 's' : '') + ' avant l’analyse';
+      out.finishBg = ready ? '#FFFFFF' : 'transparent'; out.finishFg = ready ? '#0E0E0E' : '#8C8C8C'; out.finishBorder = ready ? '#FFFFFF' : '#2E2E2E';
+    }
+    if (st.phase === 'result' && st.res) {
+      const sc = st.res.scores, top = sc.indexOf(Math.max(...sc));
+      out.res = { name: S[top][0], p: S[top][1], desc: S[top][2],
+        note: 'Basé sur ' + st.res.sig.n + ' coups' + (st.res.sig.n < 12 ? ' (partie courte : résultat encore peu fiable)' : '') + '. Enregistré : ' + st.savedCount + ' partie' + (st.savedCount > 1 ? 's' : '') + ' de classement. Ton miroir fait la moyenne de tes parties.',
+        bars: sc.map((v, i) => ({ name: S[i][0], v, w: v + '%' })).sort((a, b) => b.v - a.v),
+        obs: st.res.obs };
+    }
+    return out;
+  }
+}
+</script>
+<script src="dc-lite.js"></script>
+</body>
+</html>

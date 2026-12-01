@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blitz&amp;Chill — Mode Arène</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@600;700;800&amp;family=Inter:wght@400;500;600&amp;family=Noto+Sans+Symbols+2&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit}a:hover{opacity:.75}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="dc-template">
+<div style="min-height: 100vh; background: #FFFFFF; color: #111111; font-family: Inter, sans-serif; font-size: 14px; line-height: 1.6">
+
+<section style="background: #0E0E0E; color: #FFFFFF; padding: 24px 32px 96px">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; padding-bottom: 20px; border-bottom: 1px solid #2E2E2E">
+<a href="index.html" style="font-family: Barlow, sans-serif; font-weight: 800; font-size: 20px; letter-spacing: 0.06em; text-decoration: none; text-transform: uppercase">Blitz&amp;Chill</a>
+<nav aria-label="Navigation principale" style="display: flex; flex-wrap: wrap; gap: 26px; font-family: Barlow, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase">
+<a href="index.html" style="text-decoration: none; color: #A3A3A3">Accueil</a>
+<a href="jouer.html" style="text-decoration: none; color: #A3A3A3">Jouer</a>
+<a href="apprendre.html" style="text-decoration: none; color: #A3A3A3">Apprendre</a>
+<a href="histoire.html" style="text-decoration: none; color: #A3A3A3">Histoire</a>
+<a href="arene.html" style="text-decoration: none; color: #FFFFFF">Arène</a>
+<a href="miroir.html" style="text-decoration: none; color: #A3A3A3">Miroir</a>
+<a href="cosmetiques.html" style="text-decoration: none; color: #A3A3A3">Cosmétiques</a>
+</nav>
+<a href="jouer.html" style="padding: 10px 20px; background: #FFFFFF; color: #0E0E0E; text-decoration: none; font-family: Barlow, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase">Jouer</a>
+</div>
+
+<div style="max-width: 1240px; margin: 0 auto; padding-top: 80px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px">
+<p style="margin: 0; font-family: Barlow, sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.5em; text-transform: uppercase; color: #A3A3A3">9 styles · 9 arènes · 9 grades</p>
+<h1 style="margin: 0; font-family: Barlow, sans-serif; font-weight: 800; font-size: 96px; line-height: 0.95; text-transform: uppercase">Mode Arène</h1>
+</div>
+
+<div style="max-width: 960px; margin: 72px auto 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 64px">
+<span aria-hidden="true" style="font-family: 'Noto Sans Symbols 2', sans-serif; font-size: 280px; line-height: 0.85; color: #F2F2F2">{{cur.p}}</span>
+<div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<span style="font-family: Barlow, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; color: #A3A3A3">{{cur.status}}</span>
+<div style="display: flex; flex-direction: column">
+<span style="font-family: Barlow, sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.24em; color: #A3A3A3">{{cur.art}}</span>
+<h2 style="margin: 0; font-family: Barlow, sans-serif; font-weight: 800; font-size: 64px; line-height: 0.95; text-transform: uppercase">{{cur.title}}</h2>
+</div>
+<p style="margin: 0; color: #C7C7C7; font-size: 16px; max-width: 440px">{{cur.text}}</p>
+<div style="display: flex; align-items: center; gap: 16px; margin-top: 8px">
+<div style="display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 4px; width: 280px">
+<sc-for list="{{cur.dots}}" as="d" hint-placeholder-count="9"><span style="height: 4px; background: {{d.bg}}"></span></sc-for>
+</div>
+<span style="font-family: Barlow, sans-serif; font-weight: 800; font-size: 16px; letter-spacing: 0.08em">GRADE {{cur.grade}} / 9</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px">
+<a href="partie.html" style="padding: 15px 30px; background: #FFFFFF; color: #0E0E0E; text-decoration: none; font-family: Barlow, sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase">{{cur.cta}}</a>
+<a href="miroir.html" style="padding: 14px 29px; border: 1px solid #5C5C5C; text-decoration: none; font-family: Barlow, sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase">Pourquoi cette arène ?</a>
+</div>
+</div>
+</div>
+</section>
+
+<section style="padding: 96px 32px 72px; background: #FFFFFF">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 24px">
+<div style="display: flex; align-items: center; gap: 28px; width: 100%; max-width: 680px">
+<span style="flex: 1 1 0; height: 1px; background: #CFCFCF"></span>
+<div style="display: flex; flex-direction: column; align-items: center; text-align: center">
+<span style="font-family: Barlow, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase; color: #555555">Les 9</span>
+<h2 style="margin: 0; font-family: Barlow, sans-serif; font-weight: 800; font-size: 52px; line-height: 1; text-transform: uppercase">Arènes</h2>
+</div>
+<span style="flex: 1 1 0; height: 1px; background: #CFCFCF"></span>
+</div>
+<p style="margin: 0; max-width: 620px; text-align: center; color: #4A4A4A">Ton arène suit ton style-miroir. On ne monte pas en grade en battant les autres, mais en assumant ou en faisant évoluer sa façon de jouer. Clique sur une arène pour la découvrir.</p>
+</div>
+</section>
+
+<section style="background: #0E0E0E; color: #FFFFFF">
+<div style="max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); border-left: 1px solid #2E2E2E">
+<sc-for list="{{arenas}}" as="a" hint-placeholder-count="9">
+<button type="button" onClick="{{a.pick}}" aria-pressed="{{a.on}}" style="text-align: left; font: inherit; color: #FFFFFF; cursor: pointer; background: {{a.bg}}; border: none; border-right: 1px solid #2E2E2E; border-bottom: 1px solid #2E2E2E; box-shadow: {{a.ring}}; display: flex; gap: 22px; padding: 40px 30px">
+<span aria-hidden="true" style="flex: 0 0 80px; font-family: 'Noto Sans Symbols 2', sans-serif; font-size: 88px; line-height: 0.9; color: {{a.fg}}; text-align: center">{{a.p}}</span>
+<span style="display: flex; flex-direction: column; gap: 8px; min-width: 0">
+<span style="display: flex; flex-direction: column">
+<span style="font-family: Barlow, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.24em; color: #A3A3A3">{{a.art}}</span>
+<span style="font-family: Barlow, sans-serif; font-weight: 800; font-size: 30px; line-height: 1; text-transform: uppercase">{{a.title}}</span>
+</span>
+<span style="color: #BDBDBD; font-size: 13px">{{a.text}}</span>
+<span style="margin-top: 4px; font-family: Barlow, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: {{a.statusFg}}">{{a.status}}</span>
+</span>
+</button>
+</sc-for>
+</div>
+</section>
+
+<section style="padding: 96px 32px; background: #F2F2F2">
+<div style="max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 24px">
+<div style="display: flex; align-items: center; gap: 28px; width: 100%; max-width: 680px">
+<span style="flex: 1 1 0; height: 1px; background: #CFCFCF"></span>
+<div style="display: flex; flex-direction: column; align-items: center; text-align: center">
+<span style="font-family: Barlow, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase; color: #555555">Le classement</span>
+<h2 style="margin: 0; font-family: Barlow, sans-serif; font-weight: 800; font-size: 52px; line-height: 1; text-transform: uppercase">Découverte</h2>
+</div>
+<span style="flex: 1 1 0; height: 1px; background: #CFCFCF"></span>
+</div>
+<p style="margin: 0; text-align: center; color: #4A4A4A">Pas d'elo. On valorise celles et ceux qui explorent le plus de styles cette saison.</p>
+<ol style="margin: 16px 0 0; padding: 0; list-style: none; width: 100%; border-top: 1px solid #111111">
+<sc-for list="{{rank}}" as="r" hint-placeholder-count="5">
+<li style="display: flex; align-items: center; gap: 24px; padding: 18px 20px; border-bottom: 1px solid #CFCFCF; background: {{r.bg}}; color: {{r.fg}}">
+<span style="width: 30px; font-family: Barlow, sans-serif; font-weight: 800; font-size: 24px">{{r.pos}}</span>
+<span style="flex-grow: 1; font-family: Barlow, sans-serif; font-weight: 800; font-size: 18px; letter-spacing: 0.08em; text-transform: uppercase">{{r.name}}</span>
+<span style="font-family: Barlow, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase">{{r.n}} styles explorés</span>
+</li>
+</sc-for>
+</ol>
+</div>
+</section>
+
+<footer style="background: #0E0E0E; color: #8C8C8C; padding: 28px 32px">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 12px">
+<span>© Blitz&amp;Chill · code et données open source</span>
+<span>Instagram · TikTok · Discord</span>
+</div>
+</footer>
+</div>
+</template>
+<script type="text/x-dc">
+class Component extends DCLogic {
+  constructor(p) { super(p); const pr = this.loadProfile(); this.home = pr ? (() => { const a = this.avgScores(pr); return a.indexOf(Math.max(...a)); })() : 4; this.state = { sel: this.home }; }
+  loadProfile() { try { const p = JSON.parse(localStorage.getItem('bc_profile') || 'null'); if (p && p.games && p.games.length) return p; } catch (e) {} return null; }
+  avgScores(p) { const n = p.games.length; return [0,1,2,3,4,5,6,7,8].map((i) => Math.round(p.games.reduce((s, g) => s + g.scores[i], 0) / n)); }
+
+  renderVals() {
+    const list = [
+      { art: 'LE', title: 'Fantôme', p: '♟︎', text: 'Discret et insaisissable : tu manœuvres sans te faire voir.', grade: 2 },
+      { art: 'LE', title: 'Barbare', p: '♜', text: 'Attaque frontale : on fonce sur le roi adverse.', grade: 3 },
+      { art: 'LE', title: 'Sniper', p: '♝', text: 'Tu attends la faille, puis tu frappes de loin.', grade: 1 },
+      { art: 'L’', title: 'Anarchiste', p: '♞', text: 'Ouvertures étranges, positions folles, règles cassées.', grade: 0 },
+      { art: 'LE', title: 'Philosophe', p: '♚', text: 'Tu prends ton temps, tu explores, tu doutes, tu comprends.', grade: 4 },
+      { art: 'L’', title: 'Intuitif', p: '♛', text: 'Tu joues au feeling, et souvent ça marche.', grade: 2 },
+      { art: 'LE', title: 'Théoricien', p: '♗', text: 'Ouvertures maîtrisées et plans bien appris.', grade: 1 },
+      { art: 'LE', title: 'Combattant', p: '♖', text: 'Tu ne lâches rien, même dans les positions perdues.', grade: 0 },
+      { art: 'LE', title: 'Chirurgien', p: '♘', text: 'Précision, échanges propres, finales nettes.', grade: 0 }
+    ];
+    const home = this.home;
+    const statusOf = (a, i) => i === home ? 'Ton arène · grade ' + a.grade + ' / 9' : (a.grade > 0 ? 'Débloquée · grade ' + a.grade + ' / 9' : 'À découvrir · 3 parties');
+    const arenas = list.map((a, i) => { const on = this.state.sel === i;
+      return { ...a, on: on ? 'true' : 'false', status: statusOf(a, i),
+        bg: on ? '#1C1C1C' : '#0E0E0E', ring: on ? 'inset 0 -3px 0 #FFFFFF' : 'none',
+        fg: a.grade > 0 ? '#F2F2F2' : '#6B6B6B', statusFg: a.grade > 0 ? '#FFFFFF' : '#A3A3A3',
+        pick: () => this.setState({ sel: i }) }; });
+    const c = list[this.state.sel];
+    const cur = { ...c,
+      status: this.state.sel === home ? 'Ton arène actuelle' : (c.grade > 0 ? 'Arène débloquée' : 'Arène à découvrir'),
+      cta: c.grade > 0 ? 'Entrer dans l’arène' : 'Essayer ce style',
+      dots: Array.from({ length: 9 }, (_, k) => ({ bg: k < c.grade ? '#FFFFFF' : '#3A3A3A' })) };
+    const rank = [
+      { pos: 1, name: 'Maëlle', n: 9 }, { pos: 2, name: 'Sami', n: 8 }, { pos: 3, name: 'Inès', n: 7 },
+      { pos: 4, name: 'Toi', n: 6 }, { pos: 5, name: 'Noah', n: 6 }
+    ].map((r) => ({ ...r, bg: r.name === 'Toi' ? '#111111' : '#FFFFFF', fg: r.name === 'Toi' ? '#FFFFFF' : '#111111' }));
+    return { arenas, cur, rank };
+  }
+}
+</script>
+<script src="dc-lite.js"></script>
+</body>
+</html>

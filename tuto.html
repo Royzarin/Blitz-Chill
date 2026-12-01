@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blitz&amp;Chill — Tutoriel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@600;700;800&amp;family=Inter:wght@400;500;600&amp;family=Noto+Sans+Symbols+2&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit}a:hover{opacity:.75}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="dc-template">
+<div style="min-height: 100vh; background: #0E0E0E; color: #FFFFFF; font-family: Inter, sans-serif; font-size: 14px; line-height: 1.6">
+
+<header style="padding: 24px 32px 0">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; padding-bottom: 20px; border-bottom: 1px solid #2E2E2E">
+<a href="index.html" style="font-family: Barlow, sans-serif; font-weight: 800; font-size: 20px; letter-spacing: 0.06em; text-decoration: none; text-transform: uppercase">Blitz&amp;Chill</a>
+<nav aria-label="Navigation principale" style="display: flex; flex-wrap: wrap; gap: 26px; font-family: Barlow, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase">
+<a href="index.html" style="text-decoration: none; color: #A3A3A3">Accueil</a>
+<a href="jouer.html" style="text-decoration: none; color: #A3A3A3">Jouer</a>
+<a href="apprendre.html" style="text-decoration: none; color: #FFFFFF">Apprendre</a>
+<a href="histoire.html" style="text-decoration: none; color: #A3A3A3">Histoire</a>
+<a href="arene.html" style="text-decoration: none; color: #A3A3A3">Arène</a>
+<a href="miroir.html" style="text-decoration: none; color: #A3A3A3">Miroir</a>
+<a href="cosmetiques.html" style="text-decoration: none; color: #A3A3A3">Cosmétiques</a>
+</nav>
+<a href="index.html" style="padding: 10px 20px; border: 1px solid #5C5C5C; text-decoration: none; font-family: Barlow, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase">Quitter le tuto</a>
+</div>
+</header>
+
+<main style="max-width: 1240px; margin: 0 auto; padding: 40px 32px 56px; display: flex; flex-direction: column; gap: 32px">
+
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; font-family: Barlow, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; color: #A3A3A3">
+<span>Tutoriel de lancement</span><span>Étape {{stepNum}} / {{stepTotal}}</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 4px">
+<sc-for list="{{progress}}" as="p" hint-placeholder-count="11"><span style="height: 4px; background: {{p.bg}}"></span></sc-for>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<span style="font-family: Barlow, sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.24em; text-transform: uppercase; color: #A3A3A3">{{cur.kicker}}</span>
+<h1 style="margin: 0; font-family: Barlow, sans-serif; font-weight: 800; font-size: 64px; line-height: 0.95; text-transform: uppercase">{{cur.title}}</h1>
+<p style="margin: 0; color: #E0E0E0; font-size: 17px; max-width: 520px">{{cur.text}}</p>
+<div role="status" style="border: 1px solid {{fb.border}}; background: {{fb.bg}}; color: {{fb.fg}}; padding: 16px 18px; display: flex; flex-direction: column; gap: 2px; max-width: 520px">
+<span style="font-family: Barlow, sans-serif; font-weight: 800; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase">{{fb.title}}</span>
+<span>{{fb.text}}</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px">
+<button type="button" onClick="{{prev}}" style="padding: 14px 24px; border: 1px solid #5C5C5C; background: transparent; color: #FFFFFF; font-family: Barlow, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; cursor: pointer">Précédent</button>
+<sc-if value="{{isLast}}" hint-placeholder-val="{{false}}">
+<a href="partie.html" style="padding: 15px 28px; background: #FFFFFF; color: #0E0E0E; text-decoration: none; font-family: Barlow, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase">Jouer ma première partie</a>
+<a href="miroir.html" style="padding: 14px 24px; border: 1px solid #5C5C5C; text-decoration: none; font-family: Barlow, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase">Découvrir mon miroir</a>
+</sc-if>
+<sc-if value="{{notLast}}" hint-placeholder-val="{{true}}">
+<button type="button" onClick="{{next}}" style="padding: 15px 28px; border: 1px solid {{nextBorder}}; background: {{nextBg}}; color: {{nextFg}}; font-family: Barlow, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; cursor: pointer">{{nextLabel}}</button>
+</sc-if>
+</div>
+</div>
+
+<div style="flex: 0 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<div role="grid" aria-label="Échiquier du tutoriel" style="display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); width: 100%; max-width: 560px; aspect-ratio: 1 / 1; border: 1px solid #5C5C5C">
+<sc-for list="{{squares}}" as="s" hint-placeholder-count="64">
+<button type="button" onClick="{{s.click}}" aria-label="{{s.label}}" style="position: relative; border: none; padding: 0; background: {{s.bg}}; cursor: pointer; display: flex; align-items: center; justify-content: center; aspect-ratio: 1 / 1">
+<span style="font-family: 'Noto Sans Symbols 2', sans-serif; font-size: 48px; line-height: 1; color: {{s.fg}}; text-shadow: {{s.shadow}}">{{s.p}}</span>
+<sc-if value="{{s.dot}}" hint-placeholder-val="{{false}}"><span style="position: absolute; width: 22%; height: 22%; border-radius: 50%; background: rgba(17,17,17,0.5)"></span></sc-if>
+<sc-if value="{{s.cap}}" hint-placeholder-val="{{false}}"><span style="position: absolute; inset: 4px; border-radius: 50%; border: 5px solid rgba(17,17,17,0.5)"></span></sc-if>
+<span style="position: absolute; left: 4px; top: 2px; font-family: Barlow, sans-serif; font-weight: 700; font-size: 11px; color: {{s.coordFg}}">{{s.rank}}</span>
+<span style="position: absolute; right: 4px; bottom: 1px; font-family: Barlow, sans-serif; font-weight: 700; font-size: 11px; color: {{s.coordFg}}">{{s.file}}</span>
+</button>
+</sc-for>
+</div>
+<span style="font-family: Barlow, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #A3A3A3">{{cur.hint}}</span>
+</div>
+</div>
+
+<nav aria-label="Étapes du tutoriel" style="display: flex; flex-wrap: wrap; gap: 1px; background: #2E2E2E; border: 1px solid #2E2E2E">
+<sc-for list="{{chips}}" as="c" hint-placeholder-count="11">
+<button type="button" onClick="{{c.go}}" aria-current="{{c.current}}" style="flex: 1 1 100px; padding: 12px 8px; border: none; background: {{c.bg}}; color: {{c.fg}}; font-family: Barlow, sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer">{{c.label}}</button>
+</sc-for>
+</nav>
+</main>
+</div>
+</template>
+<script type="text/x-dc">
+class Component extends DCLogic {
+  constructor(p) { super(p); this.steps = this.defs(); this.state = this.load(0); }
+  sq(n) { return (8 - Number(n[1])) * 8 + 'abcdefgh'.indexOf(n[0]); }
+  defs() {
+    return [
+      { chip: 'Bienvenue', kicker: 'Bienvenue', title: 'Les échecs, sans pression', text: 'En 10 petites étapes, tu vas apprendre comment bouge chaque pièce. Tu joues les Blancs. À chaque étape, clique sur une case marquée pour déplacer ta pièce.', hint: 'Voici la position de départ', start: true },
+      { chip: 'Pion', kicker: 'Le pion', title: 'Avance ton pion', text: 'Le pion avance tout droit. À son premier coup, il peut faire une ou deux cases. Ensuite, une seule.', pieces: { e2: 'P' }, from: 'e2', hint: 'Clique sur e3 ou e4', ok: 'Bien joué ! Le pion ne recule jamais.' },
+      { chip: 'Prise', kicker: 'Le pion', title: 'Prends en diagonale', text: 'Ton pion est bloqué par le pion noir devant lui. Mais il peut prendre en diagonale, une case devant.', pieces: { e4: 'P', e5: 'p', d5: 'p' }, from: 'e4', hint: 'Prends le pion en d5', ok: 'Parfait : le pion avance tout droit mais prend en diagonale.' },
+      { chip: 'Tour', kicker: 'La tour', title: 'En ligne droite', text: 'La tour va à l’horizontale ou à la verticale, d’autant de cases qu’elle veut. Elle ne saute pas par-dessus les pièces.', pieces: { d4: 'R', d7: 'p' }, from: 'd4', hint: 'Clique sur n’importe quelle case marquée', ok: 'Oui ! Remarque qu’elle s’arrête sur le pion noir en d7 : elle peut le prendre, pas le traverser.' },
+      { chip: 'Fou', kicker: 'Le fou', title: 'En diagonale', text: 'Le fou se déplace en diagonale, aussi loin qu’il veut. Il reste toujours sur la même couleur de case.', pieces: { c1: 'B' }, from: 'c1', hint: 'Clique sur une case marquée', ok: 'Exact. Ce fou restera sur les cases foncées toute la partie.' },
+      { chip: 'Cavalier', kicker: 'Le cavalier', title: 'Le saut en L', text: 'Le cavalier (ton « poney ») fait deux cases dans une direction puis une sur le côté. C’est la seule pièce qui saute par-dessus les autres.', pieces: { d4: 'N', c3: 'P', d3: 'P', e3: 'P', c4: 'P', e4: 'P', c5: 'P', d5: 'P', e5: 'P' }, from: 'd4', hint: 'Il est entouré, et pourtant…', ok: 'Il a sauté par-dessus tes pions !' },
+      { chip: 'Dame', kicker: 'La dame', title: 'La plus puissante', text: 'La dame combine la tour et le fou : en ligne droite ou en diagonale, d’autant de cases qu’elle veut.', pieces: { d4: 'Q' }, from: 'd4', hint: 'Clique sur une case marquée', ok: 'Voilà pourquoi elle vaut 9 points.' },
+      { chip: 'Roi', kicker: 'Le roi', title: 'Une case à la fois', text: 'Le roi bouge d’une seule case, dans toutes les directions. Il n’a jamais le droit d’aller sur une case attaquée : ici, la tour noire contrôle toute la colonne d.', pieces: { e4: 'K', d8: 'r' }, from: 'e4', hint: 'Les cases de la colonne d sont interdites', ok: 'Bien vu : ton roi reste toujours en sécurité.' },
+      { chip: 'Roque', kicker: 'Coup spécial', title: 'Le roque', text: 'Le roi va de deux cases vers une tour, et la tour passe de l’autre côté. Ça met ton roi à l’abri en un seul coup.', pieces: { e1: 'K', h1: 'R', a1: 'R' }, from: 'e1', extra: ['g1', 'c1'], targets: ['g1', 'c1'], hint: 'Clique sur g1 ou c1', ok: 'Roque réussi ! Ton roi est à l’abri.', wrong: 'C’est un coup possible, mais essaie le roque : g1 ou c1.' },
+      { chip: 'Mat', kicker: 'Le but du jeu', title: 'Échec et mat', text: 'Gagner, c’est attaquer le roi adverse pour qu’il n’ait plus aucune case où fuir : c’est l’échec et mat. Ta dame peut le faire en un coup.', pieces: { h8: 'k', g6: 'K', d7: 'Q' }, from: 'd7', targets: ['c8', 'd8', 'e8', 'g7', 'h7'], hint: 'Trouve le coup qui fait mat', ok: 'Échec et mat ! Le roi noir n’a plus aucune issue.', wrong: 'Pas encore mat : le roi noir peut encore bouger. Cherche mieux !' },
+      { chip: 'Prêt !', kicker: 'Bravo', title: 'Tu es prêt', text: 'Tu connais toutes les pièces. Maintenant, joue ta première partie : pas d’elo, pas de pression. Ton miroir commence à se dessiner dès le premier coup.', hint: 'Position de départ', start: true }
+    ];
+  }
+  load(k) {
+    const d = this.steps[k], b = Array(64).fill(null);
+    if (d.start) { 'rnbqkbnrpppppppp................................PPPPPPPPRNBQKBNR'.split('').forEach((c, i) => { if (c !== '.') b[i] = c; }); }
+    else Object.keys(d.pieces).forEach((n) => { b[this.sq(n)] = d.pieces[n]; });
+    return { step: k, b, from: d.from ? this.sq(d.from) : null, done: !!d.start, fb: null };
+  }
+  col(p) { return p === p.toUpperCase() ? 'w' : 'b'; }
+  attacks(b, i) {
+    const p = b[i], t = p.toUpperCase(), r = i >> 3, f = i & 7, out = [];
+    const add = (rr, ff) => { if (rr >= 0 && rr < 8 && ff >= 0 && ff < 8) out.push(rr * 8 + ff); };
+    if (t === 'P') { const d = this.col(p) === 'w' ? -1 : 1; add(r + d, f - 1); add(r + d, f + 1); return out; }
+    if (t === 'N') { [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]].forEach(([a, c]) => add(r + a, f + c)); return out; }
+    if (t === 'K') { [[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]].forEach(([a, c]) => add(r + a, f + c)); return out; }
+    const dirs = t === 'B' ? [[-1,-1],[-1,1],[1,-1],[1,1]] : t === 'R' ? [[-1,0],[1,0],[0,-1],[0,1]] : [[-1,-1],[-1,1],[1,-1],[1,1],[-1,0],[1,0],[0,-1],[0,1]];
+    dirs.forEach(([dr, df]) => { let rr = r + dr, ff = f + df; while (rr >= 0 && rr < 8 && ff >= 0 && ff < 8) { out.push(rr * 8 + ff); if (b[rr * 8 + ff]) break; rr += dr; ff += df; } });
+    return out;
+  }
+  dots(st) {
+    if (st.from === null || st.done) return [];
+    const b = st.b, i = st.from, p = b[i], t = p.toUpperCase(), r = i >> 3, f = i & 7;
+    let out = [];
+    if (t === 'P') {
+      if (!b[i - 8]) { out.push(i - 8); if (r === 6 && !b[i - 16]) out.push(i - 16); }
+      [-1, 1].forEach((df) => { const ff = f + df; if (ff >= 0 && ff < 8 && b[i - 8 + df] && this.col(b[i - 8 + df]) === 'b') out.push(i - 8 + df); });
+    } else out = this.attacks(b, i).filter((s) => !b[s] || this.col(b[s]) === 'b');
+    if (t === 'K') {
+      const nb = b.slice(); nb[i] = null;
+      out = out.filter((s) => { for (let j = 0; j < 64; j++) if (nb[j] && this.col(nb[j]) === 'b' && this.attacks(nb, j).includes(s)) return false; return true; });
+    }
+    const d = this.steps[st.step];
+    if (d.extra) d.extra.forEach((n) => out.push(this.sq(n)));
+    return out;
+  }
+  click(i) {
+    const st = this.state, d = this.steps[st.step];
+    if (st.done || st.from === null) return;
+    const ds = this.dots(st);
+    if (!ds.includes(i)) { if (i !== st.from) this.setState({ fb: { kind: 'no', text: 'Cette pièce ne peut pas aller là. Les cases possibles sont marquées d’un point.' } }); return; }
+    const targets = d.targets ? d.targets.map((n) => this.sq(n)) : ds;
+    if (!targets.includes(i)) { this.setState({ fb: { kind: 'no', text: d.wrong } }); return; }
+    const b = st.b.slice(); b[i] = b[st.from]; b[st.from] = null;
+    if (d.extra && b[i] === 'K') { if (i === 62) { b[61] = 'R'; b[63] = null; } if (i === 58) { b[59] = 'R'; b[56] = null; } }
+    this.setState({ b, from: i, done: true, fb: { kind: 'ok', text: d.ok } });
+  }
+  renderVals() {
+    const st = this.state, d = this.steps[st.step], n = this.steps.length;
+    const G = { K: '♚', Q: '♛', R: '♜', B: '♝', N: '♞', P: '♟︎' };
+    const ds = this.dots(st);
+    const squares = st.b.map((p, i) => {
+      const r = i >> 3, f = i & 7, light = (r + f) % 2 === 0, white = p && this.col(p) === 'w';
+      return {
+        bg: i === st.from && !d.start ? '#BDBDBD' : (light ? '#E8E8E8' : '#8A8A8A'),
+        p: p ? G[p.toUpperCase()] : '', fg: white ? '#FFFFFF' : '#111111',
+        shadow: white ? '0 0 1px #111, 0 0 1px #111, 0 0 2px #111, 0 2px 3px rgba(0,0,0,0.35)' : '0 1px 2px rgba(0,0,0,0.25)',
+        dot: ds.includes(i) && !p, cap: ds.includes(i) && !!p,
+        rank: f === 0 ? String(8 - r) : '', file: r === 7 ? 'abcdefgh'[f] : '', coordFg: light ? '#6F6F6F' : '#E8E8E8',
+        label: 'abcdefgh'[f] + (8 - r) + (p ? ' ' + p : ''), click: () => this.click(i)
+      };
+    });
+    let fb = { title: 'À toi', text: d.start ? (st.step === 0 ? 'Clique sur « Commencer » quand tu es prêt.' : 'Le tutoriel est terminé.') : d.hint + '.', bg: 'transparent', fg: '#FFFFFF', border: '#2E2E2E' };
+    if (st.fb && st.fb.kind === 'ok') fb = { title: 'Réussi', text: st.fb.text, bg: '#FFFFFF', fg: '#0E0E0E', border: '#FFFFFF' };
+    if (st.fb && st.fb.kind === 'no') fb = { title: 'Essaie encore', text: st.fb.text, bg: 'transparent', fg: '#FFFFFF', border: '#8A8A8A' };
+    const go = (k) => () => this.setState(this.load(Math.max(0, Math.min(n - 1, k))));
+    const isLast = st.step === n - 1;
+    return {
+      cur: d, squares, fb, stepNum: st.step + 1, stepTotal: n,
+      progress: this.steps.map((_, k) => ({ bg: k <= st.step ? '#FFFFFF' : '#2E2E2E' })),
+      chips: this.steps.map((s, k) => ({ label: s.chip, go: go(k), current: k === st.step ? 'step' : 'false', bg: k === st.step ? '#FFFFFF' : '#0E0E0E', fg: k === st.step ? '#0E0E0E' : (k < st.step ? '#FFFFFF' : '#8C8C8C') })),
+      prev: go(st.step - 1), next: go(st.step + 1), isLast, notLast: !isLast,
+      nextLabel: st.step === 0 ? 'Commencer' : (st.done ? 'Étape suivante' : 'Passer'),
+      nextBg: st.done ? '#FFFFFF' : 'transparent', nextFg: st.done ? '#0E0E0E' : '#FFFFFF', nextBorder: st.done ? '#FFFFFF' : '#5C5C5C'
+    };
+  }
+}
+</script>
+<script src="dc-lite.js"></script>
+</body>
+</html>

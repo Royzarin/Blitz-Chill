@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blitz&amp;Chill — Mode Histoire</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@600;700;800&amp;family=Inter:wght@400;500;600&amp;family=Noto+Sans+Symbols+2&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit}a:hover{opacity:.75}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="dc-template">
+<div style="min-height: 100vh; background: #FFFFFF; color: #111111; font-family: Inter, sans-serif; font-size: 14px; line-height: 1.6">
+
+<section style="background: #0E0E0E; color: #FFFFFF; padding: 24px 32px 96px">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; padding-bottom: 20px; border-bottom: 1px solid #2E2E2E">
+<a href="index.html" style="font-family: Barlow, sans-serif; font-weight: 800; font-size: 20px; letter-spacing: 0.06em; text-decoration: none; text-transform: uppercase">Blitz&amp;Chill</a>
+<nav aria-label="Navigation principale" style="display: flex; flex-wrap: wrap; gap: 26px; font-family: Barlow, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase">
+<a href="index.html" style="text-decoration: none; color: #A3A3A3">Accueil</a>
+<a href="jouer.html" style="text-decoration: none; color: #A3A3A3">Jouer</a>
+<a href="apprendre.html" style="text-decoration: none; color: #A3A3A3">Apprendre</a>
+<a href="histoire.html" style="text-decoration: none; color: #FFFFFF">Histoire</a>
+<a href="arene.html" style="text-decoration: none; color: #A3A3A3">Arène</a>
+<a href="miroir.html" style="text-decoration: none; color: #A3A3A3">Miroir</a>
+<a href="cosmetiques.html" style="text-decoration: none; color: #A3A3A3">Cosmétiques</a>
+</nav>
+<a href="jouer.html" style="padding: 10px 20px; background: #FFFFFF; color: #0E0E0E; text-decoration: none; font-family: Barlow, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase">Jouer</a>
+</div>
+
+<div style="max-width: 1240px; margin: 0 auto; padding-top: 80px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px">
+<p style="margin: 0; font-family: Barlow, sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.5em; text-transform: uppercase; color: #A3A3A3">De novice à maître de ton style</p>
+<h1 style="margin: 0; font-family: Barlow, sans-serif; font-weight: 800; font-size: 96px; line-height: 0.95; text-transform: uppercase">Mode Histoire</h1>
+</div>
+
+<div style="max-width: 1040px; margin: 64px auto 0; border: 1px solid #2E2E2E; display: flex; flex-wrap: wrap">
+<div style="flex: 0 0 auto; width: 300px; max-width: 100%; border-right: 1px solid #2E2E2E; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 40px 20px">
+<span aria-hidden="true" style="font-family: 'Noto Sans Symbols 2', sans-serif; font-size: 200px; line-height: 0.85; color: #F2F2F2">♟&#xFE0E;</span>
+<span style="font-family: Barlow, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; color: #A3A3A3">Ton apprenti</span>
+</div>
+<div style="flex: 1 1 400px; min-width: 0; padding: 40px; display: flex; flex-direction: column; gap: 14px">
+<span style="font-family: Barlow, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; color: #A3A3A3">Chapitre 3 sur 7 · en cours</span>
+<h2 style="margin: 0; font-family: Barlow, sans-serif; font-weight: 800; font-size: 48px; line-height: 0.95; text-transform: uppercase">L'apprenti face au doute</h2>
+<p style="margin: 0; color: #D6D6D6; font-size: 15px">Ton apprenti a gagné ses deux premières parties au club en restant prudent. Ce soir, son maître lui pose une question : « Tu veux continuer à te protéger, ou découvrir ce qu'il y a de l'autre côté de l'échiquier ? »</p>
+<span style="margin-top: 6px; font-family: Barlow, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase">Ton choix</span>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: #2E2E2E; border: 1px solid #2E2E2E">
+<sc-for list="{{choices}}" as="c" hint-placeholder-count="2">
+<button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="text-align: left; border: none; padding: 18px; background: {{c.bg}}; color: {{c.fg}}; cursor: pointer; display: flex; flex-direction: column; gap: 4px; font: inherit">
+<span style="font-family: Barlow, sans-serif; font-weight: 800; font-size: 18px; letter-spacing: 0.04em; text-transform: uppercase">{{c.name}}</span>
+<span style="font-size: 13px; color: {{c.muted}}">{{c.text}}</span>
+</button>
+</sc-for>
+</div>
+<p style="margin: 0; color: #BDBDBD; min-height: 24px">{{consequence}}</p>
+<a href="partie.html" style="align-self: flex-start; padding: 15px 30px; background: {{playBg}}; color: {{playFg}}; text-decoration: none; font-family: Barlow, sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase">Jouer le chapitre</a>
+</div>
+</div>
+</section>
+
+<section style="padding: 96px 32px; background: #FFFFFF">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 40px">
+<div style="display: flex; align-items: center; gap: 28px; width: 100%; max-width: 680px">
+<span style="flex: 1 1 0; height: 1px; background: #CFCFCF"></span>
+<div style="display: flex; flex-direction: column; align-items: center; text-align: center">
+<span style="font-family: Barlow, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase; color: #555555">Les 7</span>
+<h2 style="margin: 0; font-family: Barlow, sans-serif; font-weight: 800; font-size: 52px; line-height: 1; text-transform: uppercase">Chapitres</h2>
+</div>
+<span style="flex: 1 1 0; height: 1px; background: #CFCFCF"></span>
+</div>
+<div style="width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1px; background: #CFCFCF; border: 1px solid #CFCFCF">
+<sc-for list="{{chapters}}" as="ch" hint-placeholder-count="7">
+<div style="background: {{ch.bg}}; color: {{ch.fg}}; padding: 26px 18px; display: flex; flex-direction: column; gap: 8px; min-height: 200px">
+<span style="font-family: Barlow, sans-serif; font-weight: 800; font-size: 44px; line-height: 1">{{ch.n}}</span>
+<span style="font-family: Barlow, sans-serif; font-weight: 800; font-size: 16px; line-height: 1.15; letter-spacing: 0.04em; text-transform: uppercase">{{ch.title}}</span>
+<span style="font-size: 12px; color: {{ch.muted}}">{{ch.text}}</span>
+<span style="margin-top: auto; font-family: Barlow, sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: {{ch.muted}}">{{ch.state}}</span>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section style="background: #0E0E0E; color: #FFFFFF; padding: 80px 32px">
+<div style="max-width: 1040px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 64px">
+<div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 14px">
+<span style="font-family: Barlow, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase; color: #A3A3A3">Ce que tes choix ont construit</span>
+<h2 style="margin: 0; font-family: Barlow, sans-serif; font-weight: 800; font-size: 44px; line-height: 1; text-transform: uppercase">Le style de ton apprenti</h2>
+<p style="margin: 0; color: #BDBDBD">Chaque choix, en partie ou dans l'histoire, fait pencher ton apprenti vers un style. Il deviendra le reflet du joueur que tu décides d'être.</p>
+</div>
+<div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 18px">
+<sc-for list="{{traits}}" as="t" hint-placeholder-count="4">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between"><span style="font-family: Barlow, sans-serif; font-weight: 800; font-size: 18px; letter-spacing: 0.06em; text-transform: uppercase">{{t.name}}</span><span style="font-family: Barlow, sans-serif; font-weight: 800; font-size: 18px">{{t.v}}</span></div>
+<div style="height: 3px; background: #2E2E2E"><div style="height: 3px; background: #FFFFFF; width: {{t.w}}"></div></div>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<footer style="background: #0E0E0E; color: #8C8C8C; padding: 0 32px 28px">
+<div style="max-width: 1240px; margin: 0 auto; padding-top: 24px; border-top: 1px solid #2E2E2E; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 12px">
+<span>© Blitz&amp;Chill · code et données open source</span>
+<span>Instagram · TikTok · Discord</span>
+</div>
+</footer>
+</div>
+</template>
+<script type="text/x-dc">
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { choice: null }; }
+  renderVals() {
+    const st = this.state;
+    const opts = [
+      { name: 'Consolider', text: 'Garder un jeu solide, roquer tôt, éviter les risques.', cons: 'Ton apprenti affrontera un joueur agressif : à toi de tenir sans paniquer.', delta: [0, 12, 0, -4] },
+      { name: 'Explorer', text: 'Tenter une ouverture inconnue et voir ce qui se passe.', cons: 'Ton apprenti jouera une ouverture surprise : l’intuition comptera plus que la théorie.', delta: [6, -4, 14, 0] }
+    ];
+    const base = [28, 64, 52, 40];
+    const d = st.choice === null ? [0, 0, 0, 0] : opts[st.choice].delta;
+    const names = ['Attaque', 'Prudence', 'Exploration', 'Patience'];
+    const chapters = [
+      ['Premiers pas', 'Ton apprenti découvre le club et ses premières pièces.', 'done'],
+      ['La première défaite', 'Perdre sans pression, et comprendre pourquoi.', 'done'],
+      ['Face au doute', 'Se protéger ou explorer ? Le choix t’appartient.', 'now'],
+      ['Le rival', 'Un joueur au style opposé croise ta route.', 'lock'],
+      ['Le tournoi chill', 'Un tournoi sans classement, juste pour jouer.', 'lock'],
+      ['Le miroir', 'Ton apprenti découvre ses propres réflexes.', 'lock'],
+      ['Ton style', 'Il devient le joueur que tu as choisi.', 'lock']
+    ];
+    const stateLabel = { done: 'Terminé', now: 'En cours', lock: 'Verrouillé' };
+    return {
+      choices: opts.map((o, i) => { const on = st.choice === i;
+        return { name: o.name, text: o.text, on: on ? 'true' : 'false', bg: on ? '#FFFFFF' : '#0E0E0E', fg: on ? '#0E0E0E' : '#FFFFFF', muted: on ? '#4A4A4A' : '#A3A3A3', pick: () => this.setState({ choice: i }) }; }),
+      consequence: st.choice === null ? 'Choisis une voie pour débloquer la partie du chapitre.' : opts[st.choice].cons,
+      playBg: st.choice === null ? '#2E2E2E' : '#FFFFFF', playFg: st.choice === null ? '#8C8C8C' : '#0E0E0E',
+      chapters: chapters.map((c, i) => ({ n: String(i + 1).padStart(2, '0'), title: c[0], text: c[1], state: stateLabel[c[2]],
+        bg: c[2] === 'now' ? '#111111' : '#FFFFFF', fg: c[2] === 'now' ? '#FFFFFF' : (c[2] === 'lock' ? '#8C8C8C' : '#111111'), muted: c[2] === 'now' ? '#BDBDBD' : '#6B6B6B' })),
+      traits: names.map((n, i) => { const v = Math.max(0, Math.min(100, base[i] + d[i])); return { name: n, v, w: v + '%' }; })
+    };
+  }
+}
+</script>
+<script src="dc-lite.js"></script>
+</body>
+</html>

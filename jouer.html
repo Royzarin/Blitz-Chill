@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blitz&amp;Chill — Jouer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@600;700;800&amp;family=Inter:wght@400;500;600&amp;family=Noto+Sans+Symbols+2&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit}a:hover{opacity:.75}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="dc-template">
+<div style="min-height: 100vh; background: #FFFFFF; color: #111111; font-family: Inter, sans-serif; font-size: 14px; line-height: 1.6">
+
+<section style="background: #0E0E0E; color: #FFFFFF; padding: 24px 32px 72px">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; padding-bottom: 20px; border-bottom: 1px solid #2E2E2E">
+<a href="index.html" style="font-family: Barlow, sans-serif; font-weight: 800; font-size: 20px; letter-spacing: 0.06em; text-decoration: none; text-transform: uppercase">Blitz&amp;Chill</a>
+<nav aria-label="Navigation principale" style="display: flex; flex-wrap: wrap; gap: 26px; font-family: Barlow, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase">
+<a href="index.html" style="text-decoration: none; color: #A3A3A3">Accueil</a>
+<a href="jouer.html" style="text-decoration: none; color: #FFFFFF">Jouer</a>
+<a href="apprendre.html" style="text-decoration: none; color: #A3A3A3">Apprendre</a>
+<a href="histoire.html" style="text-decoration: none; color: #A3A3A3">Histoire</a>
+<a href="arene.html" style="text-decoration: none; color: #A3A3A3">Arène</a>
+<a href="miroir.html" style="text-decoration: none; color: #A3A3A3">Miroir</a>
+<a href="cosmetiques.html" style="text-decoration: none; color: #A3A3A3">Cosmétiques</a>
+</nav>
+<a href="miroir.html" style="padding: 10px 20px; border: 1px solid #FFFFFF; text-decoration: none; font-family: Barlow, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase">Mon profil</a>
+</div>
+
+<div style="max-width: 1240px; margin: 0 auto; padding-top: 56px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
+<div style="flex: 999 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 36px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<p style="margin: 0; font-family: Barlow, sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.5em; text-transform: uppercase; color: #A3A3A3">Sans elo · sans pression</p>
+<h1 style="margin: 0; font-family: Barlow, sans-serif; font-weight: 800; font-size: 88px; line-height: 0.95; text-transform: uppercase">Lance une partie</h1>
+</div>
+
+<a href="classement.html" style="border: 1px solid #FFFFFF; padding: 22px 26px; text-decoration: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<span style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-family: Barlow, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; color: #A3A3A3">Nouveau ici ?</span>
+<span style="font-family: Barlow, sans-serif; font-weight: 800; font-size: 24px; letter-spacing: 0.04em; text-transform: uppercase">Partie de classement : découvre ton vrai style</span>
+</span>
+<span style="padding: 12px 20px; background: #FFFFFF; color: #0E0E0E; font-family: Barlow, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase">Commencer</span>
+</a>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span style="font-family: Barlow, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase">1 · Le mode</span>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1px; background: #2E2E2E; border: 1px solid #2E2E2E">
+<sc-for list="{{modes}}" as="m" hint-placeholder-count="4">
+<button type="button" onClick="{{m.pick}}" aria-pressed="{{m.on}}" style="text-align: left; border: none; padding: 22px; background: {{m.bg}}; color: {{m.fg}}; cursor: pointer; display: flex; flex-direction: column; gap: 6px; font: inherit">
+<span aria-hidden="true" style="font-family: 'Noto Sans Symbols 2', sans-serif; font-size: 44px; line-height: 1">{{m.p}}</span>
+<span style="font-family: Barlow, sans-serif; font-weight: 800; font-size: 20px; letter-spacing: 0.04em; text-transform: uppercase">{{m.name}}</span>
+<span style="font-size: 13px; color: {{m.muted}}">{{m.text}}</span>
+</button>
+</sc-for>
+</div>
+</div>
+
+<sc-if value="{{showBots}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span style="font-family: Barlow, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase">2 · Le style de ton adversaire</span>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 1px; background: #2E2E2E; border: 1px solid #2E2E2E">
+<sc-for list="{{bots}}" as="b" hint-placeholder-count="9">
+<button type="button" onClick="{{b.pick}}" aria-pressed="{{b.on}}" style="border: none; padding: 14px 8px; background: {{b.bg}}; color: {{b.fg}}; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; font: inherit">
+<span aria-hidden="true" style="font-family: 'Noto Sans Symbols 2', sans-serif; font-size: 30px; line-height: 1">{{b.p}}</span>
+<span style="font-family: Barlow, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase">{{b.name}}</span>
+</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span style="font-family: Barlow, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase">{{cadenceStep}} · La cadence</span>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 1px; background: #2E2E2E; border: 1px solid #2E2E2E">
+<sc-for list="{{times}}" as="t" hint-placeholder-count="7">
+<button type="button" onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="border: none; padding: 16px 8px; background: {{t.bg}}; color: {{t.fg}}; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; font: inherit">
+<span style="font-family: Barlow, sans-serif; font-weight: 800; font-size: 22px">{{t.label}}</span>
+<span style="font-family: Barlow, sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: {{t.muted}}">{{t.kind}}</span>
+</button>
+</sc-for>
+</div>
+</div>
+</div>
+
+<aside style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div style="border: 1px solid #FFFFFF; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<span style="font-family: Barlow, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; color: #A3A3A3">Ta partie</span>
+<div style="display: flex; flex-direction: column; gap: 10px; border-top: 1px solid #2E2E2E; padding-top: 14px">
+<div style="display: flex; justify-content: space-between; gap: 12px"><span style="color: #A3A3A3">Mode</span><span style="font-weight: 600; text-align: right">{{sumMode}}</span></div>
+<div style="display: flex; justify-content: space-between; gap: 12px"><span style="color: #A3A3A3">Adversaire</span><span style="font-weight: 600; text-align: right">{{sumOpp}}</span></div>
+<div style="display: flex; justify-content: space-between; gap: 12px"><span style="color: #A3A3A3">Cadence</span><span style="font-weight: 600; text-align: right">{{sumTime}}</span></div>
+<div style="display: flex; justify-content: space-between; gap: 12px"><span style="color: #A3A3A3">Classement</span><span style="font-weight: 600; text-align: right">Aucun elo en jeu</span></div>
+</div>
+<a href="partie.html" style="margin-top: 8px; padding: 18px; background: #FFFFFF; color: #0E0E0E; text-align: center; text-decoration: none; font-family: Barlow, sans-serif; font-weight: 800; font-size: 15px; letter-spacing: 0.2em; text-transform: uppercase">Lancer la partie</a>
+</div>
+<a href="tuto.html" style="border: 1px solid #2E2E2E; padding: 22px 28px; text-decoration: none; display: flex; align-items: center; gap: 18px">
+<span aria-hidden="true" style="font-family: 'Noto Sans Symbols 2', sans-serif; font-size: 44px; line-height: 1">♟&#xFE0E;</span>
+<span style="display: flex; flex-direction: column">
+<span style="font-family: Barlow, sans-serif; font-weight: 800; font-size: 18px; letter-spacing: 0.04em; text-transform: uppercase">Première fois ?</span>
+<span style="color: #BDBDBD; font-size: 13px">Fais le tuto : 10 étapes pour apprendre à déplacer chaque pièce.</span>
+</span>
+</a>
+</aside>
+</div>
+</section>
+
+<section style="padding: 80px 32px 96px; background: #FFFFFF">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; align-items: center; gap: 28px; width: 100%; max-width: 680px; align-self: center">
+<span style="flex: 1 1 0; height: 1px; background: #CFCFCF"></span>
+<div style="display: flex; flex-direction: column; align-items: center; text-align: center">
+<span style="font-family: Barlow, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase; color: #555555">En ce moment</span>
+<h2 style="margin: 0; font-family: Barlow, sans-serif; font-weight: 800; font-size: 52px; line-height: 1; text-transform: uppercase">Parties en direct</h2>
+</div>
+<span style="flex: 1 1 0; height: 1px; background: #CFCFCF"></span>
+</div>
+<div style="overflow-x: auto; border-top: 1px solid #111111">
+<div style="min-width: 720px">
+<sc-for list="{{live}}" as="g" hint-placeholder-count="4">
+<div style="display: grid; grid-template-columns: 2fr 2fr 1fr 1fr 120px; gap: 16px; align-items: center; padding: 18px 8px; border-bottom: 1px solid #CFCFCF">
+<span style="font-family: Barlow, sans-serif; font-weight: 800; font-size: 17px; letter-spacing: 0.04em; text-transform: uppercase">{{g.w}}</span>
+<span style="font-family: Barlow, sans-serif; font-weight: 800; font-size: 17px; letter-spacing: 0.04em; text-transform: uppercase">{{g.b}}</span>
+<span style="color: #4A4A4A">{{g.time}}</span>
+<span style="color: #4A4A4A">Coup {{g.move}}</span>
+<a href="partie.html" style="justify-self: end; padding: 9px 16px; border: 1px solid #111111; text-decoration: none; font-family: Barlow, sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase">Regarder</a>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+</section>
+
+<footer style="background: #0E0E0E; color: #8C8C8C; padding: 28px 32px">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 12px">
+<span>© Blitz&amp;Chill · code et données open source</span>
+<span>Instagram · TikTok · Discord</span>
+</div>
+</footer>
+</div>
+</template>
+<script type="text/x-dc">
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { mode: 1, bot: 5, time: 3 }; }
+  renderVals() {
+    const st = this.state;
+    const modes = [
+      { p: '♟︎', name: 'Partie chill', text: 'Contre un joueur au hasard, sans aucun enjeu.' },
+      { p: '♞', name: 'Bot de style', text: 'Affronte un des 9 styles pour le comprendre.' },
+      { p: '♜', name: 'Arène', text: 'Contre des joueurs de ton style. Fait monter ton grade.' },
+      { p: '♛', name: 'Défier un ami', text: 'Envoie un lien et jouez ensemble.' }
+    ];
+    const styles = [['Fantôme', '♟︎'], ['Barbare', '♜'], ['Sniper', '♝'], ['Anarchiste', '♞'], ['Philosophe', '♚'], ['Intuitif', '♛'], ['Théoricien', '♗'], ['Combattant', '♖'], ['Chirurgien', '♘']];
+    const times = [['1 min', 'Bullet'], ['3 min', 'Blitz'], ['5 min', 'Blitz'], ['10 min', 'Rapide'], ['15 + 10', 'Rapide'], ['30 min', 'Classique'], ['∞', 'Sans pendule']];
+    const sel = (on) => ({ bg: on ? '#FFFFFF' : '#0E0E0E', fg: on ? '#0E0E0E' : '#FFFFFF', muted: on ? '#4A4A4A' : '#A3A3A3' });
+    const opp = st.mode === 1 ? 'Bot ' + styles[st.bot][0] : st.mode === 2 ? 'Un joueur Philosophe' : st.mode === 3 ? 'Ton ami (lien à partager)' : 'Joueur au hasard';
+    return {
+      modes: modes.map((m, i) => ({ ...m, ...sel(st.mode === i), on: st.mode === i ? 'true' : 'false', pick: () => this.setState({ mode: i }) })),
+      showBots: st.mode === 1, cadenceStep: st.mode === 1 ? '3' : '2',
+      bots: styles.map((s, i) => ({ name: s[0], p: s[1], ...sel(st.bot === i), on: st.bot === i ? 'true' : 'false', pick: () => this.setState({ bot: i }) })),
+      times: times.map((t, i) => ({ label: t[0], kind: t[1], ...sel(st.time === i), on: st.time === i ? 'true' : 'false', pick: () => this.setState({ time: i }) })),
+      sumMode: modes[st.mode].name, sumOpp: opp, sumTime: times[st.time][0] === '∞' ? 'Sans pendule' : times[st.time][0] + ' · ' + times[st.time][1],
+      live: [
+        { w: 'Maëlle · Fantôme', b: 'Noah · Barbare', time: '5 min', move: 23 },
+        { w: 'Sami · Intuitif', b: 'Inès · Chirurgien', time: '10 min', move: 31 },
+        { w: 'Yanis · Sniper', b: 'Bot Philosophe', time: 'Sans pendule', move: 12 },
+        { w: 'Lou · Anarchiste', b: 'Jade · Théoricien', time: '3 min', move: 40 }
+      ]
+    };
+  }
+}
+</script>
+<script src="dc-lite.js"></script>
+</body>
+</html>
