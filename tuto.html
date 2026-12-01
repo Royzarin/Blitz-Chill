@@ -90,7 +90,43 @@ a{color:inherit}a:hover{opacity:.75}
 </template>
 <script type="text/x-dc">
 class Component extends DCLogic {
-  constructor(p) { super(p); this.steps = this.defs(); this.state = this.load(0); }
+  constructor(p) { super(p); this.steps = this.defs(); this.state = { ...this.load(0), muted: this.readMuted() }; }
+  snd(type) {
+    if (this.state && this.state.muted) return;
+    try {
+      const A = this.ac || (this.ac = new (window.AudioContext || window.webkitAudioContext)());
+      if (A.state === 'suspended') A.resume();
+      const t = A.currentTime + 0.01;
+      const tock = (at, freq, gain, dur) => {
+        const len = Math.floor(A.sampleRate * dur), buf = A.createBuffer(1, len, A.sampleRate), d = buf.getChannelData(0);
+        for (let k = 0; k < len; k++) d[k] = (Math.random() * 2 - 1) * Math.pow(1 - k / len, 4);
+        const src = A.createBufferSource(); src.buffer = buf;
+        const bp = A.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = freq; bp.Q.value = 3;
+        const g = A.createGain(); g.gain.value = gain; src.connect(bp); bp.connect(g); g.connect(A.destination); src.start(at);
+        const o = A.createOscillator(); o.type = 'sine'; o.frequency.setValueAtTime(freq / 7, at); o.frequency.exponentialRampToValueAtTime(freq / 14, at + dur);
+        const g2 = A.createGain(); g2.gain.setValueAtTime(gain * 0.35, at); g2.gain.exponentialRampToValueAtTime(0.001, at + dur);
+        o.connect(g2); g2.connect(A.destination); o.start(at); o.stop(at + dur + 0.02);
+      };
+      const tone = (at, f, dur, gain, type) => {
+        const o = A.createOscillator(); o.type = type || 'sine'; o.frequency.value = f;
+        const g = A.createGain(); g.gain.setValueAtTime(0.0001, at); g.gain.exponentialRampToValueAtTime(gain, at + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, at + dur);
+        o.connect(g); g.connect(A.destination); o.start(at); o.stop(at + dur + 0.03);
+      };
+      if (type === 'move') tock(t, 1400, 1.6, 0.07);
+      if (type === 'capture') { tock(t, 2300, 1.8, 0.05); tock(t + 0.045, 1100, 1.6, 0.08); }
+      if (type === 'castle') { tock(t, 1400, 1.4, 0.06); tock(t + 0.11, 1150, 1.4, 0.07); }
+      if (type === 'check') { tock(t, 1500, 1.5, 0.06); tone(t + 0.05, 988, 0.2, 0.1, 'triangle'); }
+      if (type === 'select') tock(t, 3200, 0.5, 0.025);
+      if (type === 'premove') { tone(t, 1320, 0.06, 0.05); tone(t + 0.07, 1760, 0.07, 0.05); }
+      if (type === 'illegal') tone(t, 150, 0.12, 0.07, 'square');
+      if (type === 'start') { tone(t, 659, 0.12, 0.07, 'triangle'); tone(t + 0.12, 880, 0.2, 0.07, 'triangle'); }
+      if (type === 'end') [523, 659, 784].forEach((f, k) => tone(t + k * 0.09, f, 0.55, 0.08, 'triangle'));
+      if (type === 'success') { tone(t, 784, 0.12, 0.08, 'triangle'); tone(t + 0.1, 1175, 0.25, 0.08, 'triangle'); }
+    } catch (e) {}
+  }
+  readMuted() { try { return localStorage.getItem('bc_sound') === 'off'; } catch (e) { return false; } }
+  toggleMute() { const m = !this.state.muted; try { localStorage.setItem('bc_sound', m ? 'off' : 'on'); } catch (e) {} this.setState({ muted: m }); if (!m) setTimeout(() => this.snd('select'), 30); }
+
   sq(n) { return (8 - Number(n[1])) * 8 + 'abcdefgh'.indexOf(n[0]); }
   defs() {
     return [
@@ -144,10 +180,12 @@ class Component extends DCLogic {
     const st = this.state, d = this.steps[st.step];
     if (st.done || st.from === null) return;
     const ds = this.dots(st);
-    if (!ds.includes(i)) { if (i !== st.from) this.setState({ fb: { kind: 'no', text: 'Cette pièce ne peut pas aller là. Les cases possibles sont marquées d’un point.' } }); return; }
+    if (!ds.includes(i)) { if (i !== st.from) { this.snd('illegal'); } if (i !== st.from) this.setState({ fb: { kind: 'no', text: 'Cette pièce ne peut pas aller là. Les cases possibles sont marquées d’un point.' } }); return; }
     const targets = d.targets ? d.targets.map((n) => this.sq(n)) : ds;
-    if (!targets.includes(i)) { this.setState({ fb: { kind: 'no', text: d.wrong } }); return; }
+    if (!targets.includes(i)) { this.snd('illegal'); this.setState({ fb: { kind: 'no', text: d.wrong } }); return; }
+    const wasCap = !!st.b[i];
     const b = st.b.slice(); b[i] = b[st.from]; b[st.from] = null;
+    this.snd(d.extra ? 'castle' : wasCap ? 'capture' : 'move'); setTimeout(() => this.snd(st.step === 9 ? 'end' : 'success'), 160);
     if (d.extra && b[i] === 'K') { if (i === 62) { b[61] = 'R'; b[63] = null; } if (i === 58) { b[59] = 'R'; b[56] = null; } }
     this.setState({ b, from: i, done: true, fb: { kind: 'ok', text: d.ok } });
   }
@@ -169,7 +207,7 @@ class Component extends DCLogic {
     let fb = { title: 'À toi', text: d.start ? (st.step === 0 ? 'Clique sur « Commencer » quand tu es prêt.' : 'Le tutoriel est terminé.') : d.hint + '.', bg: 'transparent', fg: '#FFFFFF', border: '#2E2E2E' };
     if (st.fb && st.fb.kind === 'ok') fb = { title: 'Réussi', text: st.fb.text, bg: '#FFFFFF', fg: '#0E0E0E', border: '#FFFFFF' };
     if (st.fb && st.fb.kind === 'no') fb = { title: 'Essaie encore', text: st.fb.text, bg: 'transparent', fg: '#FFFFFF', border: '#8A8A8A' };
-    const go = (k) => () => this.setState(this.load(Math.max(0, Math.min(n - 1, k))));
+    const go = (k) => () => { this.setState(this.load(Math.max(0, Math.min(n - 1, k)))); this.snd('select'); };
     const isLast = st.step === n - 1;
     return {
       cur: d, squares, fb, stepNum: st.step + 1, stepTotal: n,

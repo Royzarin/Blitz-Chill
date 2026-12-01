@@ -36,6 +36,12 @@ Dézippe le dossier, puis double-clique sur `index.html`. Le site s'ouvre dans t
 
 Pour modifier le site plus tard, remplace un fichier par sa nouvelle version, toujours avec **Add file**, puis **Upload files**.
 
+## Jouer
+
+- **Déplacer une pièce :** clique sur la pièce puis sur la case, ou fais-la glisser.
+- **Prémove :** pendant que le bot réfléchit, choisis ton prochain coup. Il est joué automatiquement s'il est toujours possible. Un clic droit sur l'échiquier l'annule.
+- **Sons :** les sons des pièces sont générés par le navigateur. Le bouton « Son » permet de les couper.
+
 ## Limites de cette version
 
 - Le bot est simple : il prend les pièces quand il peut et sinon joue un peu au hasard. Pour un vrai moteur (Stockfish), il faudra un développeur.
