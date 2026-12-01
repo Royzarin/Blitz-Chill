@@ -311,32 +311,35 @@ class Component extends DCLogic {
     try {
       const A = this.ac || (this.ac = new (window.AudioContext || window.webkitAudioContext)());
       if (A.state === 'suspended') A.resume();
-      const t = A.currentTime + 0.01;
+      if (!this.bus) { const out = A.createGain(); out.gain.value = 0.5; const lp = A.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2000; lp.Q.value = 0.5; out.connect(lp); lp.connect(A.destination); this.bus = out; }
+      const bus = this.bus, t = A.currentTime + 0.01;
+      const env = (g, at, peak, atk, dur) => { g.gain.setValueAtTime(0.0001, at); g.gain.linearRampToValueAtTime(peak, at + atk); g.gain.exponentialRampToValueAtTime(0.0001, at + dur); };
       const tock = (at, freq, gain, dur) => {
         const len = Math.floor(A.sampleRate * dur), buf = A.createBuffer(1, len, A.sampleRate), d = buf.getChannelData(0);
-        for (let k = 0; k < len; k++) d[k] = (Math.random() * 2 - 1) * Math.pow(1 - k / len, 4);
+        for (let k = 0; k < len; k++) d[k] = (Math.random() * 2 - 1) * Math.pow(1 - k / len, 2);
         const src = A.createBufferSource(); src.buffer = buf;
-        const bp = A.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = freq; bp.Q.value = 3;
-        const g = A.createGain(); g.gain.value = gain; src.connect(bp); bp.connect(g); g.connect(A.destination); src.start(at);
-        const o = A.createOscillator(); o.type = 'sine'; o.frequency.setValueAtTime(freq / 7, at); o.frequency.exponentialRampToValueAtTime(freq / 14, at + dur);
-        const g2 = A.createGain(); g2.gain.setValueAtTime(gain * 0.35, at); g2.gain.exponentialRampToValueAtTime(0.001, at + dur);
-        o.connect(g2); g2.connect(A.destination); o.start(at); o.stop(at + dur + 0.02);
+        const bp = A.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = freq; bp.Q.value = 1.2;
+        const g = A.createGain(); env(g, at, gain * 0.6, 0.005, dur);
+        src.connect(bp); bp.connect(g); g.connect(bus); src.start(at);
+        const o = A.createOscillator(); o.type = 'sine'; o.frequency.setValueAtTime(150, at); o.frequency.exponentialRampToValueAtTime(95, at + dur);
+        const g2 = A.createGain(); env(g2, at, gain, 0.008, dur * 1.2);
+        o.connect(g2); g2.connect(bus); o.start(at); o.stop(at + dur * 1.2 + 0.05);
       };
-      const tone = (at, f, dur, gain, type) => {
-        const o = A.createOscillator(); o.type = type || 'sine'; o.frequency.value = f;
-        const g = A.createGain(); g.gain.setValueAtTime(0.0001, at); g.gain.exponentialRampToValueAtTime(gain, at + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, at + dur);
-        o.connect(g); g.connect(A.destination); o.start(at); o.stop(at + dur + 0.03);
+      const tone = (at, f, dur, gain) => {
+        const o = A.createOscillator(); o.type = 'sine'; o.frequency.value = f;
+        const g = A.createGain(); env(g, at, gain, 0.025, dur);
+        o.connect(g); g.connect(bus); o.start(at); o.stop(at + dur + 0.05);
       };
-      if (type === 'move') tock(t, 1400, 1.6, 0.07);
-      if (type === 'capture') { tock(t, 2300, 1.8, 0.05); tock(t + 0.045, 1100, 1.6, 0.08); }
-      if (type === 'castle') { tock(t, 1400, 1.4, 0.06); tock(t + 0.11, 1150, 1.4, 0.07); }
-      if (type === 'check') { tock(t, 1500, 1.5, 0.06); tone(t + 0.05, 988, 0.2, 0.1, 'triangle'); }
-      if (type === 'select') tock(t, 3200, 0.5, 0.025);
-      if (type === 'premove') { tone(t, 1320, 0.06, 0.05); tone(t + 0.07, 1760, 0.07, 0.05); }
-      if (type === 'illegal') tone(t, 150, 0.12, 0.07, 'square');
-      if (type === 'start') { tone(t, 659, 0.12, 0.07, 'triangle'); tone(t + 0.12, 880, 0.2, 0.07, 'triangle'); }
-      if (type === 'end') [523, 659, 784].forEach((f, k) => tone(t + k * 0.09, f, 0.55, 0.08, 'triangle'));
-      if (type === 'success') { tone(t, 784, 0.12, 0.08, 'triangle'); tone(t + 0.1, 1175, 0.25, 0.08, 'triangle'); }
+      if (type === 'move') tock(t, 700, 0.35, 0.12);
+      if (type === 'capture') { tock(t, 850, 0.38, 0.1); tock(t + 0.07, 600, 0.28, 0.14); }
+      if (type === 'castle') { tock(t, 700, 0.3, 0.1); tock(t + 0.14, 640, 0.28, 0.12); }
+      if (type === 'check') { tock(t, 700, 0.32, 0.1); tone(t + 0.08, 660, 0.4, 0.035); }
+      if (type === 'select') tock(t, 1100, 0.1, 0.05);
+      if (type === 'premove') { tone(t, 784, 0.14, 0.025); tone(t + 0.1, 988, 0.18, 0.025); }
+      if (type === 'illegal') tone(t, 220, 0.2, 0.035);
+      if (type === 'start') { tone(t, 523, 0.3, 0.035); tone(t + 0.16, 659, 0.45, 0.035); }
+      if (type === 'end') [392, 494, 587].forEach((f, k) => tone(t + k * 0.14, f, 1.3, 0.03));
+      if (type === 'success') { tone(t, 659, 0.3, 0.035); tone(t + 0.13, 880, 0.5, 0.035); }
     } catch (e) {}
   }
   readMuted() { try { return localStorage.getItem('bc_sound') === 'off'; } catch (e) { return false; } }

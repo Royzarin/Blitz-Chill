@@ -10,6 +10,7 @@
 body{margin:0}
 a{color:inherit}a:hover{opacity:.75}
 </style>
+<script src="pieces3d.js"></script>
 </head>
 <body>
 <div id="app"></div>
@@ -42,13 +43,40 @@ a{color:inherit}a:hover{opacity:.75}
 </div>
 </div>
 
-<div aria-hidden="true" style="max-width: 1240px; margin: 64px auto 0; display: flex; justify-content: center; align-items: flex-end; gap: 30px; padding-bottom: 0; border-bottom: 1px solid #2E2E2E; font-family: 'Noto Sans Symbols 2', sans-serif; color: #F2F2F2; line-height: 0.85">
+<div style="max-width: 1240px; margin: 48px auto 0">
+<sc-if value="{{has3d}}" hint-placeholder-val="{{true}}">
+<canvas data-bc3d="row" role="img" aria-label="Les six pièces en 3D. Survole une pièce pour voir ses déplacements." onPointerMove="{{g3move}}" onPointerDown="{{g3move}}" onPointerLeave="{{g3leave}}" style="display: block; width: 100%; height: 440px; cursor: pointer; touch-action: pan-y"></canvas>
+</sc-if>
+<sc-if value="{{no3d}}" hint-placeholder-val="{{false}}">
+<div aria-hidden="true" style="max-width: 1240px; margin: 0 auto; display: flex; justify-content: center; align-items: flex-end; gap: 30px; padding-bottom: 0; border-bottom: 1px solid #2E2E2E; font-family: 'Noto Sans Symbols 2', sans-serif; color: #F2F2F2; line-height: 0.85">
 <span style="font-size: 120px">♟&#xFE0E;</span>
 <span style="font-size: 150px">♜</span>
 <span style="font-size: 160px">♞</span>
 <span style="font-size: 172px">♝</span>
 <span style="font-size: 196px">♛</span>
 <span style="font-size: 210px">♚</span>
+</div>
+</sc-if>
+</div>
+<div aria-live="polite" style="overflow: hidden; max-height: {{panelH}}; opacity: {{panelO}}; transition: max-height 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.6s ease 0.15s">
+<div style="max-width: 1240px; margin: 0 auto; padding: 40px 0 88px; border-top: 1px solid #2E2E2E; transform: translateY({{panelY}}); transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 56px">
+<div style="flex: 1 1 360px; max-width: 520px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: Barlow, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; color: #A3A3A3">{{pk}}</span>
+<h2 style="margin: 0; font-family: Barlow, sans-serif; font-weight: 800; font-size: 56px; line-height: 0.95; text-transform: uppercase">{{pname}}</h2>
+<p style="margin: 0; color: #C7C7C7; font-size: 16px">{{ptext}}</p>
+<a href="apprendre.html" style="align-self: flex-start; margin-top: 8px; font-family: Barlow, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; border-bottom: 1px solid #FFFFFF; padding-bottom: 4px; text-decoration: none">Apprendre toutes les pièces</a>
+</div>
+<div role="img" aria-label="{{pboard}}" style="flex: 0 0 auto; width: 288px; height: 288px; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); grid-template-rows: repeat(8, minmax(0, 1fr)); border: 1px solid #5C5C5C">
+<sc-for list="{{psq}}" as="q" hint-placeholder-count="64">
+<span style="position: relative; background: {{q.bg}}; box-shadow: {{q.ring}}; transition: background 0.25s ease; display: flex; align-items: center; justify-content: center; min-width: 0; min-height: 0; overflow: hidden">
+<span aria-hidden="true" style="position: absolute; inset: 0; background: {{q.ov}}; transition: background 0.25s ease"></span>
+<span style="position: relative; font-family: 'Noto Sans Symbols 2', sans-serif; font-size: 26px; line-height: 1; color: {{q.fg}}; text-shadow: {{q.sh}}">{{q.p}}</span>
+<sc-if value="{{q.dot}}" hint-placeholder-val="{{false}}"><span style="position: absolute; width: 26%; height: 26%; border-radius: 50%; background: rgba(17,17,17,0.5)"></span></sc-if>
+<sc-if value="{{q.cap}}" hint-placeholder-val="{{false}}"><span style="position: absolute; inset: 3px; border-radius: 50%; border: 3px solid rgba(17,17,17,0.5)"></span></sc-if>
+</span>
+</sc-for>
+</div>
+</div>
 </div>
 </section>
 
@@ -134,6 +162,191 @@ a{color:inherit}a:hover{opacity:.75}
 </template>
 <script type="text/x-dc">
 class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { hover: -1, shown: -1, no3d: false }; this.g3Hover = -1; }
+  componentDidMount() { const cv = document.querySelector('canvas[data-bc3d]'); if (!cv || !this.g3Start(cv, 'row')) this.setState({ no3d: true }); }
+  heroVals() {
+    const L = [
+      { name: 'Le pion', v: '1 point', move: 'Il avance tout droit d’une case, ou de deux à son premier coup. Il ne recule jamais et prend en diagonale.', g: '♙', o: 52, kind: 'P' },
+      { name: 'La tour', v: '5 points', move: 'Elle se déplace en ligne droite, à l’horizontale ou à la verticale, d’autant de cases qu’elle veut.', g: '♖', o: 35, kind: 'R' },
+      { name: 'Le cavalier', v: '3 points', move: 'Il saute en « L » : deux cases dans une direction, puis une sur le côté. Seule pièce qui passe par-dessus les autres.', g: '♘', o: 35, kind: 'N' },
+      { name: 'Le fou', v: '3 points', move: 'Il se déplace en diagonale, aussi loin qu’il veut, et reste toujours sur la même couleur de case.', g: '♗', o: 35, kind: 'B' },
+      { name: 'La dame', v: '9 points', move: 'Elle combine la tour et le fou : en ligne droite ou en diagonale, d’autant de cases qu’elle veut.', g: '♕', o: 35, kind: 'Q' },
+      { name: 'Le roi', v: 'Inestimable', move: 'Il bouge d’une seule case dans toutes les directions. S’il est attaqué sans issue : échec et mat.', g: '♔', o: 35, kind: 'K' }
+    ];
+    const h = this.state.shown, it = h >= 0 ? L[h] : null, open = this.state.hover >= 0;
+    const dots = [], caps = [], extra = {};
+    if (it) {
+      const r0 = it.o >> 3, f0 = it.o & 7, inB = (r, f) => r >= 0 && r < 8 && f >= 0 && f < 8;
+      const slide = (dirs) => dirs.forEach(([dr, df]) => { let r = r0 + dr, f = f0 + df; while (inB(r, f)) { dots.push(r * 8 + f); r += dr; f += df; } });
+      const S = [[1,0],[-1,0],[0,1],[0,-1]], Dg = [[1,1],[1,-1],[-1,1],[-1,-1]];
+      if (it.kind === 'P') { dots.push(44, 36); caps.push(43, 45); extra[43] = '♟︎'; extra[45] = '♟︎'; }
+      if (it.kind === 'R') slide(S);
+      if (it.kind === 'B') slide(Dg);
+      if (it.kind === 'Q') slide(S.concat(Dg));
+      if (it.kind === 'K') S.concat(Dg).forEach(([dr, df]) => dots.push((r0 + dr) * 8 + f0 + df));
+      if (it.kind === 'N') [[2,1],[2,-1],[-2,1],[-2,-1],[1,2],[1,-2],[-1,2],[-1,-2]].forEach(([dr, df]) => { if (inB(r0 + dr, f0 + df)) dots.push((r0 + dr) * 8 + f0 + df); });
+    }
+    const psq = Array.from({ length: 64 }, (_, i) => { const light = ((i >> 3) + (i & 7)) % 2 === 0, isO = it && i === it.o;
+      const hl = dots.includes(i) || caps.includes(i);
+      return { bg: light ? '#EDEDED' : '#2C2C2C', ring: !it ? 'none' : caps.includes(i) ? 'inset 0 0 0 3px rgba(17,17,17,0.6)' : (hl || isO) ? 'inset 0 0 0 2px rgba(255,255,255,0.85)' : 'none',
+        ov: !it ? 'transparent' : (hl || isO) ? (light ? 'transparent' : 'rgba(255,255,255,0.38)') : 'rgba(14,14,14,0.78)',
+        p: isO ? it.g : (extra[i] || ''), fg: light ? '#111111' : '#FFFFFF', sh: 'none', dot: false, cap: false }; });
+    return {
+      panelH: open ? '560px' : '0px', panelO: open ? '1' : '0', panelY: open ? '0px' : '40px',
+      has3d: !this.state.no3d, no3d: !!this.state.no3d,
+      g3move: (e) => this.g3Move(e), g3leave: () => this.g3Leave(),
+      pk: it ? 'Valeur · ' + it.v : 'Survole une pièce', pname: it ? it.name : 'Les 6 pièces',
+      ptext: it ? it.move : 'Passe ta souris sur une pièce : elle s’illumine et ses déplacements apparaissent sur l’échiquier.',
+      pboard: it ? 'Déplacements possibles : ' + it.name : 'Échiquier vide', psq
+    };
+  }
+  g3Build() {
+    const M = () => ({ p: [], n: [], i: [] });
+    const add = (m, part) => { const o = m.p.length / 3; for (let k = 0; k < part.p.length; k++) { m.p.push(part.p[k]); m.n.push(part.n[k]); } for (let k = 0; k < part.i.length; k++) m.i.push(part.i[k] + o); };
+    const lathe = (prof, seg) => {
+      const out = M(), K = prof.length;
+      const nrm = prof.map((pt, k) => { const a = prof[Math.max(0, k - 1)], b = prof[Math.min(K - 1, k + 1)]; const dr = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dr, dy) || 1; return [dy / l, -dr / l]; });
+      for (let s = 0; s <= seg; s++) { const an = s / seg * Math.PI * 2, c = Math.cos(an), sn = Math.sin(an);
+        for (let k = 0; k < K; k++) { out.p.push(prof[k][0] * c, prof[k][1], prof[k][0] * sn); out.n.push(nrm[k][0] * c, nrm[k][1], nrm[k][0] * sn); } }
+      for (let s = 0; s < seg; s++) for (let k = 0; k < K - 1; k++) { const a = s * K + k, b = (s + 1) * K + k; out.i.push(a, b, a + 1, b, b + 1, a + 1); }
+      return out;
+    };
+    const xf = (part, o) => {
+      const s = o.s || [1, 1, 1], r = o.r || [0, 0, 0], t = o.t || [0, 0, 0];
+      const rot = (x, y, z) => { let c = Math.cos(r[0]), sn = Math.sin(r[0]); [y, z] = [y * c - z * sn, y * sn + z * c];
+        c = Math.cos(r[1]); sn = Math.sin(r[1]); [x, z] = [x * c + z * sn, -x * sn + z * c];
+        c = Math.cos(r[2]); sn = Math.sin(r[2]); [x, y] = [x * c - y * sn, x * sn + y * c]; return [x, y, z]; };
+      const out = { p: [], n: [], i: part.i.slice() };
+      for (let k = 0; k < part.p.length; k += 3) {
+        const v = rot(part.p[k] * s[0], part.p[k + 1] * s[1], part.p[k + 2] * s[2]); out.p.push(v[0] + t[0], v[1] + t[1], v[2] + t[2]);
+        const nn = rot(part.n[k] / s[0], part.n[k + 1] / s[1], part.n[k + 2] / s[2]), l = Math.hypot(nn[0], nn[1], nn[2]) || 1; out.n.push(nn[0] / l, nn[1] / l, nn[2] / l);
+      }
+      return out;
+    };
+    const sphere = () => { const pr = []; for (let k = 0; k <= 16; k++) { const a = -Math.PI / 2 + k / 16 * Math.PI; pr.push([Math.max(0, Math.cos(a)), Math.sin(a)]); } pr[0][0] = 0; pr[16][0] = 0; return lathe(pr, 28); };
+    const box = () => { const out = M();
+      [[[1,0,0],[0,1,0],[0,0,1]], [[-1,0,0],[0,1,0],[0,0,-1]], [[0,1,0],[0,0,1],[1,0,0]], [[0,-1,0],[0,0,-1],[1,0,0]], [[0,0,1],[1,0,0],[0,1,0]], [[0,0,-1],[-1,0,0],[0,1,0]]].forEach(([n, u, v]) => {
+        const o = out.p.length / 3;
+        [[-1,-1],[1,-1],[1,1],[-1,1]].forEach(([a, b]) => { out.p.push((n[0] + u[0] * a + v[0] * b) * 0.5, (n[1] + u[1] * a + v[1] * b) * 0.5, (n[2] + u[2] * a + v[2] * b) * 0.5); out.n.push(n[0], n[1], n[2]); });
+        out.i.push(o, o + 1, o + 2, o, o + 2, o + 3); });
+      return out; };
+    const arc = (cy, r, a0, a1, n) => { const o = []; for (let k = 0; k <= n; k++) { const a = a0 + (a1 - a0) * k / n; o.push([Math.max(0, r * Math.cos(a)), cy + r * Math.sin(a)]); } return o; };
+    const D = Math.PI / 180, seg = 56;
+    const B = [[0, 0], [0.44, 0], [0.46, 0.03], [0.45, 0.08], [0.38, 0.11], [0.39, 0.15], [0.33, 0.17]];
+    const P = M(); add(P, lathe(B.concat([[0.27, 0.2], [0.2, 0.3], [0.16, 0.45], [0.15, 0.55], [0.26, 0.59], [0.26, 0.63], [0.15, 0.66]], arc(0.84, 0.2, -65 * D, 90 * D, 16)), seg));
+    const R = M(); add(R, lathe(B.concat([[0.32, 0.2], [0.27, 0.28], [0.25, 0.68], [0.3, 0.74], [0.34, 0.8], [0.34, 0.96], [0.24, 0.96], [0.24, 0.9], [0, 0.9]]), seg));
+    for (let k = 0; k < 6; k++) { const a = k * 60 * D; add(R, xf(box(), { s: [0.1, 0.13, 0.13], r: [0, a, 0], t: [0.29 * Math.cos(a), 1.02, -0.29 * Math.sin(a)] })); }
+    const N = M(); add(N, lathe(B.concat([[0.32, 0.2], [0.3, 0.26], [0, 0.26]]), seg));
+    add(N, xf(sphere(), { s: [0.24, 0.36, 0.21], r: [12 * D, 0, 0], t: [0, 0.56, -0.04] }));
+    add(N, xf(sphere(), { s: [0.15, 0.16, 0.3], r: [30 * D, 0, 0], t: [0, 0.86, 0.12] }));
+    add(N, xf(sphere(), { s: [0.115, 0.1, 0.13], t: [0, 0.75, 0.34] }));
+    add(N, xf(sphere(), { s: [0.07, 0.3, 0.1], r: [18 * D, 0, 0], t: [0, 0.76, -0.18] }));
+    [-1, 1].forEach((g) => add(N, xf(box(), { s: [0.05, 0.15, 0.06], r: [-15 * D, 0, g * 10 * D], t: [g * 0.07, 1.03, -0.03] })));
+    const Bi = M(); add(Bi, lathe(B.concat([[0.3, 0.2], [0.24, 0.3], [0.17, 0.55], [0.15, 0.65], [0.26, 0.69], [0.26, 0.72], [0.16, 0.75], [0.19, 0.8], [0.215, 0.88], [0.21, 0.95], [0.18, 1.02], [0.12, 1.08], [0.05, 1.12], [0, 1.13]]), seg));
+    add(Bi, xf(sphere(), { s: [0.055, 0.055, 0.055], t: [0, 1.19, 0] }));
+    const Q = M(); add(Q, lathe(B.concat([[0.33, 0.2], [0.27, 0.3], [0.19, 0.6], [0.17, 0.8], [0.29, 0.85], [0.29, 0.88], [0.19, 0.92], [0.25, 1.12], [0.27, 1.16], [0.2, 1.16], [0.13, 1.2], [0, 1.22]]), seg));
+    for (let k = 0; k < 9; k++) { const a = k * 40 * D; add(Q, xf(sphere(), { s: [0.045, 0.045, 0.045], t: [0.26 * Math.cos(a), 1.19, 0.26 * Math.sin(a)] })); }
+    add(Q, xf(sphere(), { s: [0.075, 0.075, 0.075], t: [0, 1.29, 0] }));
+    const K = M(); add(K, lathe(B.concat([[0.34, 0.2], [0.28, 0.3], [0.2, 0.62], [0.18, 0.84], [0.3, 0.89], [0.3, 0.92], [0.2, 0.96], [0.27, 1.14], [0.25, 1.2], [0.14, 1.24], [0, 1.25]]), seg));
+    add(K, xf(box(), { s: [0.06, 0.26, 0.06], t: [0, 1.4, 0] }));
+    add(K, xf(box(), { s: [0.2, 0.06, 0.06], t: [0, 1.43, 0] }));
+    const S = lathe([[0, 0.002], [0.62, 0.002]], 40);
+    return { P, R, N, B: Bi, Q, K, S };
+  }
+  g3Load(S) {
+    const D = window.BC_PIECES; if (!D) return null;
+    const dec = (b64) => { const s = atob(b64), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return new Uint16Array(u.buffer); };
+    const out = { S };
+    ['P', 'R', 'N', 'B', 'Q', 'K'].forEach((k) => {
+      const d = D[k], q = dec(d.p), idx = dec(d.i), p = new Float32Array(q.length), nr = new Float32Array(q.length);
+      for (let i = 0; i < q.length; i++) { const c = i % 3; p[i] = d.lo[c] + q[i] / 65535 * (d.hi[c] - d.lo[c]); }
+      for (let t = 0; t < idx.length; t += 3) {
+        const a = idx[t] * 3, b = idx[t + 1] * 3, c = idx[t + 2] * 3;
+        const ux = p[b] - p[a], uy = p[b + 1] - p[a + 1], uz = p[b + 2] - p[a + 2], vx = p[c] - p[a], vy = p[c + 1] - p[a + 1], vz = p[c + 2] - p[a + 2];
+        const nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
+        nr[a] += nx; nr[a + 1] += ny; nr[a + 2] += nz; nr[b] += nx; nr[b + 1] += ny; nr[b + 2] += nz; nr[c] += nx; nr[c + 1] += ny; nr[c + 2] += nz;
+      }
+      for (let i = 0; i < nr.length; i += 3) { const l = Math.hypot(nr[i], nr[i + 1], nr[i + 2]) || 1; nr[i] /= l; nr[i + 1] /= l; nr[i + 2] /= l; }
+      out[k] = { p, n: nr, i: idx };
+    });
+    return out;
+  }
+  g3Start(cv, mode) {
+    let gl = null;
+    try { gl = cv.getContext('webgl', { antialias: true, alpha: true, premultipliedAlpha: false }); } catch (e) { gl = null; }
+    if (!gl) return false;
+    const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+    const prog = gl.createProgram();
+    gl.attachShader(prog, sh(gl.VERTEX_SHADER, 'attribute vec3 aPos;attribute vec3 aNor;uniform mat4 uM;uniform mat4 uVP;varying vec3 vN;varying vec3 vW;varying vec3 vL;void main(){vec4 w=uM*vec4(aPos,1.0);vW=w.xyz;vN=mat3(uM)*aNor;vL=aPos;gl_Position=uVP*w;}'));
+    gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, 'precision mediump float;uniform vec3 uCam;uniform float uGlow;uniform float uShadow;varying vec3 vN;varying vec3 vW;varying vec3 vL;void main(){if(uShadow>0.5){float d=length(vL.xz)/0.62;gl_FragColor=vec4(0.0,0.0,0.0,0.6*(1.0-smoothstep(0.15,1.0,d))*(1.0-0.4*uGlow));return;}vec3 n=normalize(vN);vec3 v=normalize(uCam-vW);if(dot(n,v)<0.0)n=-n;vec3 L1=normalize(vec3(-0.5,0.9,0.6));vec3 L2=normalize(vec3(0.8,0.3,0.4));float d1=max(dot(n,L1),0.0);float d2=max(dot(n,L2),0.0);float sp=pow(max(dot(n,normalize(L1+v)),0.0),40.0);float rim=pow(1.0-max(dot(n,v),0.0),2.5);vec3 c=vec3(0.93)*(0.22+0.72*d1+0.24*d2)+vec3(0.32*sp)+vec3(rim*(0.22+0.95*uGlow))+vec3(0.16*uGlow);gl_FragColor=vec4(min(c,vec3(1.0)),1.0);}'));
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return false;
+    const loc = { aPos: gl.getAttribLocation(prog, 'aPos'), aNor: gl.getAttribLocation(prog, 'aNor'), uM: gl.getUniformLocation(prog, 'uM'), uVP: gl.getUniformLocation(prog, 'uVP'), uCam: gl.getUniformLocation(prog, 'uCam'), uGlow: gl.getUniformLocation(prog, 'uGlow'), uShadow: gl.getUniformLocation(prog, 'uShadow') };
+    const proc = this.g3Build(), real = this.g3Load(proc.S), geo = real || proc, meshes = {};
+    Object.keys(geo).forEach((k) => { const g = geo[k];
+      const pb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, pb); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(g.p), gl.STATIC_DRAW);
+      const nb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, nb); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(g.n), gl.STATIC_DRAW);
+      const ib = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(g.i), gl.STATIC_DRAW);
+      meshes[k] = { pb, nb, ib, count: g.i.length }; });
+    this.g3 = { gl, prog, loc, meshes, mode, last: performance.now(), glow: [0, 0, 0, 0, 0, 0], ang: [0, 0.9, 1.8, 2.7, 3.6, 4.5], screen: [], real: !!real };
+    if (this.g3Hover === undefined) this.g3Hover = -1;
+    const loop = (now) => { try { this.g3Frame(now); } catch (e) {} this.g3raf = requestAnimationFrame(loop); };
+    this.g3raf = requestAnimationFrame(loop);
+    return true;
+  }
+  g3Frame(now) {
+    const G = this.g3, gl = G.gl, cv = gl.canvas, dpr = Math.min(2, window.devicePixelRatio || 1);
+    const W = Math.round(cv.clientWidth * dpr), H = Math.round(cv.clientHeight * dpr);
+    if (!W || !H) return;
+    if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+    const dt = Math.min(0.05, (now - G.last) / 1000); G.last = now;
+    const asp = W / H, fov = 30 * Math.PI / 180, tf = Math.tan(fov / 2);
+    const mul = (a, b) => { const o = new Array(16); for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) { let s = 0; for (let k = 0; k < 4; k++) s += a[k * 4 + r] * b[c * 4 + k]; o[c * 4 + r] = s; } return o; };
+    const persp = (n, f) => { const q = 1 / tf; return [q / asp, 0, 0, 0, 0, q, 0, 0, 0, 0, (f + n) / (n - f), -1, 0, 0, 2 * f * n / (n - f), 0]; };
+    const look = (e, c) => { let z = [e[0] - c[0], e[1] - c[1], e[2] - c[2]]; let l = Math.hypot(...z); z = z.map((x) => x / l);
+      let x = [z[2], 0, -z[0]]; l = Math.hypot(...x); x = x.map((v) => v / l); const y = [z[1] * x[2] - z[2] * x[1], z[2] * x[0] - z[0] * x[2], z[0] * x[1] - z[1] * x[0]];
+      return [x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -(x[0] * e[0] + x[1] * e[1] + x[2] * e[2]), -(y[0] * e[0] + y[1] * e[1] + y[2] * e[2]), -(z[0] * e[0] + z[1] * e[1] + z[2] * e[2]), 1]; };
+    const model = (a, s, tx, ty) => { const c = Math.cos(a) * s, sn = Math.sin(a) * s; return [c, 0, -sn, 0, 0, s, 0, 0, sn, 0, c, 0, tx, ty, 0, 1]; };
+    let items, eye, ctr;
+    if (G.mode === 'row') {
+      const dist = Math.max(5.4, 4.3 / (tf * asp));
+      eye = [0, 1.5, dist]; ctr = [0, 0.62, 0];
+      items = ['P', 'R', 'N', 'B', 'Q', 'K'].map((k, i) => ({ k, x: (i - 2.5) * 1.4, i }));
+    } else {
+      const dist = Math.max(3.0, 1.05 / (tf * asp));
+      eye = [0, 1.05, dist]; ctr = [0, 0.68, 0];
+      items = [{ k: this.g3Key ? this.g3Key() : 'K', x: 0, i: 0 }];
+    }
+    const VP = mul(persp(0.1, 60), look(eye, ctr));
+    gl.viewport(0, 0, W, H); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.useProgram(G.prog); gl.uniformMatrix4fv(G.loc.uVP, false, new Float32Array(VP)); gl.uniform3f(G.loc.uCam, eye[0], eye[1], eye[2]);
+    const spinOn = !(this.state && this.state.play === false);
+    items.forEach((it) => { const target = this.g3Hover === it.i ? 1 : 0; G.glow[it.i] += (target - G.glow[it.i]) * Math.min(1, dt * 8); if (spinOn) G.ang[it.i] += dt * (0.45 + 1.8 * G.glow[it.i]); });
+    const draw = (m, M, glow, shadow) => {
+      gl.bindBuffer(gl.ARRAY_BUFFER, m.pb); gl.enableVertexAttribArray(G.loc.aPos); gl.vertexAttribPointer(G.loc.aPos, 3, gl.FLOAT, false, 0, 0);
+      gl.bindBuffer(gl.ARRAY_BUFFER, m.nb); gl.enableVertexAttribArray(G.loc.aNor); gl.vertexAttribPointer(G.loc.aNor, 3, gl.FLOAT, false, 0, 0);
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, m.ib);
+      gl.uniformMatrix4fv(G.loc.uM, false, new Float32Array(M)); gl.uniform1f(G.loc.uGlow, glow); gl.uniform1f(G.loc.uShadow, shadow ? 1 : 0);
+      gl.drawElements(gl.TRIANGLES, m.count, gl.UNSIGNED_SHORT, 0);
+    };
+    gl.enable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
+    items.forEach((it) => draw(G.meshes.S, model(0, (G.real ? 0.62 : 1) * (1 + 0.15 * G.glow[it.i]), it.x, 0), G.glow[it.i], true));
+    gl.depthMask(true); gl.disable(gl.BLEND);
+    items.forEach((it) => draw(G.meshes[it.k], model(G.ang[it.i], 1, it.x, 0.1 * G.glow[it.i]), G.glow[it.i], false));
+    G.screen = items.map((it) => { const p = [it.x, 0.65, 0, 1]; const cx = VP[0] * p[0] + VP[4] * p[1] + VP[8] * p[2] + VP[12], cw = VP[3] * p[0] + VP[7] * p[1] + VP[11] * p[2] + VP[15]; return (cx / cw * 0.5 + 0.5) * cv.clientWidth; });
+  }
+  g3Move(e) {
+    const G = this.g3; if (!G || !e || !e.currentTarget) return;
+    if (G.mode !== 'row') { this.g3Hover = 0; return; }
+    const r = e.currentTarget.getBoundingClientRect(), x = e.clientX - r.left;
+    let best = -1, bd = 1e9; G.screen.forEach((sx, i) => { const d = Math.abs(sx - x); if (d < bd) { bd = d; best = i; } });
+    const slot = G.screen.length > 1 ? Math.abs(G.screen[1] - G.screen[0]) : r.width;
+    if (bd > slot * 0.6) best = -1;
+    this.g3Hover = best;
+    if (best !== -1 && this.state.hover !== best) this.setState({ hover: best, shown: best });
+  }
+  g3Leave() { this.g3Hover = -1; if (this.state.hover !== -1) this.setState({ hover: -1 }); }
+  componentWillUnmount() { if (this.g3raf) cancelAnimationFrame(this.g3raf); }
   loadProfile() { try { const p = JSON.parse(localStorage.getItem('bc_profile') || 'null'); if (p && p.games && p.games.length) return p; } catch (e) {} return null; }
   avgScores(p) { const n = p.games.length; return [0,1,2,3,4,5,6,7,8].map((i) => Math.round(p.games.reduce((s, g) => s + g.scores[i], 0) / n)); }
   renderVals() {
@@ -141,7 +354,9 @@ class Component extends DCLogic {
     const N = ['Le Fantôme', 'Le Barbare', 'Le Sniper', "L'Anarchiste", 'Le Philosophe', "L'Intuitif", 'Le Théoricien', 'Le Combattant', 'Le Chirurgien'];
     let real = null;
     if (prof) { const a = this.avgScores(prof); real = a.map((v, i) => ({ v, i })).sort((x, y) => y.v - x.v).slice(0, 3).map((o, k) => ({ rank: ['Style principal', 'Deuxième', 'Troisième'][k], name: N[o.i], v: o.v, w: o.v + '%' })); }
+    const hero = this.heroVals();
     return {
+      ...hero,
       styleNote: prof ? 'Calculé sur tes ' + prof.games.length + ' partie' + (prof.games.length > 1 ? 's' : '') + ' de classement.' : 'Exemple : fais ta partie de classement pour découvrir ton vrai style.',
       styles: real || [
         { rank: 'Style principal', name: 'Le Philosophe', v: 82, w: '82%' },
